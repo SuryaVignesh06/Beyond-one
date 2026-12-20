@@ -1,0 +1,513 @@
+@import "tailwindcss";
+@source "../components/originkit";
+
+:root {
+  /* Editorial palette sampled from the owner-approved reference */
+  --paper: #fdfdfd;
+  --electric: #1a1ffb;
+  --lime: #e9f66d;
+  --paper-green: #07513f;
+  --paper-orange: var(--color-accent);
+  --paper-crease: #063329;
+  --paper-dot: rgb(6 51 41 / 0.2);
+  --paper-guide: rgb(6 51 41 / 0.14);
+  --paper-grid: radial-gradient(
+      circle,
+      var(--paper-dot) 0.85px,
+      transparent 1.1px
+    )
+    center / 1rem 1rem;
+  --paper-rule: repeating-linear-gradient(
+    to right,
+    var(--paper-guide) 0 0.375rem,
+    transparent 0.375rem 0.75rem
+  );
+  --paper-rail: repeating-linear-gradient(
+    to bottom,
+    var(--paper-guide) 0 0.375rem,
+    transparent 0.375rem 0.75rem
+  );
+  --rust: #991e15;
+  --mint: #31745e;
+
+  --chapter-gap: clamp(4rem, 10vw, 9rem);
+  --gutter: clamp(1rem, 6vw, 6rem);
+  --color-canvas: #f7f7f7;
+  --color-surface: #efefef;
+  --color-text: #191919;
+  --color-text-secondary: #505050;
+  --color-muted: #606060;
+  --color-border: #e0e4e0;
+  --color-control-border: #818a83;
+  --color-brand: #191919;
+  --color-brand-deep: #101010;
+  --color-accent: #f47722;
+  --color-accent-ink: #a13e10;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #d1ded6;
+  --color-focus: #07513f;
+  --color-focus-dark: #f6b481;
+  --color-error: #b42318;
+  --color-success: #07513f;
+
+  /* Radii */
+  --radius-control: 0.5rem; /* 8px */
+  --radius-media: 0.75rem; /* 12px */
+  --radius-card: 1rem; /* 16px */
+  --radius-feature: 1.5rem; /* 24px */
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-subtle: 0 2px 8px rgb(6 51 41 / 0.05);
+  --shadow-elevated: 0 12px 32px rgb(6 51 41 / 0.1);
+
+  /* Motion */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 420ms;
+
+  /* Layout */
+  --container-max: 78rem; /* 1248px */
+}
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-text);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-control-border: var(--color-control-border);
+  --color-brand: var(--color-brand);
+  --color-brand-deep: var(--color-brand-deep);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-on-dark: var(--color-on-dark);
+  --color-on-dark-muted: var(--color-on-dark-muted);
+  --color-focus: var(--color-focus);
+  --color-focus-dark: var(--color-focus-dark);
+  --color-error: var(--color-error);
+  --color-success: var(--color-success);
+
+  --font-sans:
+    var(--font-studio), "DM Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-control: var(--radius-control);
+  --radius-media: var(--radius-media);
+  --radius-card: var(--radius-card);
+  --radius-feature: var(--radius-feature);
+
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-elevated: var(--shadow-elevated);
+}
+
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Focus indicators */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+[data-surface="dark"] :focus-visible,
+.surface-dark :focus-visible {
+  outline-color: var(--color-focus-dark);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-brand-deep);
+  color: var(--color-on-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-studio);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--color-focus-dark);
+}
+
+/* Fluid editorial typography helpers */
+.type-hero {
+  font-size: clamp(2.5rem, 5.2vw, 5.125rem);
+  font-weight: 550;
+  line-height: 1.03;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.type-section {
+  font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+  font-weight: 550;
+  line-height: 1.09;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.type-subheading {
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.type-card {
+  font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.type-lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.type-body {
+  font-size: clamp(1rem, 1.05vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.type-meta {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Native FAQ disclosure styling */
+.faq-item summary {
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-icon {
+  transition: transform var(--duration-base) var(--ease-studio);
+}
+
+/* Subtle initial fade-up reveal (content remains visible without JS) */
+@keyframes studio-fade-up {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-studio-enter {
+  animation: studio-fade-up var(--duration-slow) var(--ease-studio) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-studio-enter {
+    animation: none;
+  }
+
+  .faq-icon,
+  .skip-link,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Cinematic Meadow Hero palette & motion */
+:root {
+  --hero-sky-top: #02112b;
+  --hero-sky-upper: #04204a;
+  --hero-sky-mid: #0a4a9a;
+  --hero-sky-horizon: #2b8ae0;
+  --hero-sky-corner: #031433;
+  --hero-nav-cta: rgba(16, 40, 42, 0.88);
+  --hero-nav-cta-hover: rgba(24, 56, 59, 0.94);
+  --hero-pill-text: #0b0f14;
+}
+
+.font-hero-script {
+  font-family: var(--font-hero-script), "Nothing You Could Do", cursive;
+}
+
+/* Star twinkle */
+@keyframes hero-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.hero-star {
+  animation: hero-twinkle var(--twinkle-duration, 5s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+}
+
+/* Soft cloud horizontal drift + subtle breathe */
+@keyframes hero-cloud-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 36px), 0, 0) scale(1.04);
+  }
+}
+
+.hero-cloud {
+  animation: hero-cloud-drift var(--drift-duration, 60s) ease-in-out infinite
+    alternate;
+  will-change: transform;
+}
+
+/* Subtle lens-flare glint sweep */
+@keyframes hero-glint-sweep {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translate3d(-40%, 0, 0) skewX(-18deg);
+  }
+  84% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(140%, 0, 0) skewX(-18deg);
+  }
+}
+
+.hero-glint {
+  animation: hero-glint-sweep 22s ease-in-out infinite;
+}
+
+/* Write-on reveal for script headline lines */
+@keyframes hero-write-reveal {
+  from {
+    clip-path: inset(-15% 100% -25% -5%);
+    opacity: 0.85;
+  }
+  to {
+    clip-path: inset(-15% -5% -25% -5%);
+    opacity: 1;
+  }
+}
+
+.hero-write-line-1 {
+  animation: hero-write-reveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-write-line-2 {
+  animation: hero-write-reveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.35s both;
+}
+
+@keyframes hero-fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-nav-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-meadow-settle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-nav-enter {
+  animation: hero-nav-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-subtext-enter {
+  animation: hero-fade-up-soft 600ms cubic-bezier(0.22, 1, 0.36, 1) 2.2s both;
+}
+
+.hero-cta-enter {
+  animation: hero-fade-up-soft 600ms cubic-bezier(0.22, 1, 0.36, 1) 2.45s both;
+}
+
+.hero-meadow-settle {
+  animation: hero-meadow-settle 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-star,
+  .hero-cloud,
+  .hero-glint,
+  .hero-write-line-1,
+  .hero-write-line-2,
+  .hero-nav-enter,
+  .hero-subtext-enter,
+  .hero-cta-enter,
+  .hero-meadow-settle {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* GPU-only scroll-triggered reveal utilities (release compositor layer once visible) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal-variant="scale"] {
+  transform: scale(0.97) translate3d(0, 12px, 0);
+}
+
+.reveal[data-reveal-variant="left"] {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.reveal[data-reveal-variant="right"] {
+  transform: translate3d(18px, 0, 0);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth hover zoom for editorial photography frames (no idle GPU pin) */
+.media-zoom img {
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-zoom:hover img {
+  transform: scale(1.03);
+}
+
+/* Subtle horizontal marquee for capabilities ticker (CSS only, pauses on hover) */
+@keyframes beyond-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.beyond-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: beyond-marquee 34s linear infinite;
+}
+
+.beyond-marquee:hover .beyond-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .media-zoom:hover img {
+    transform: none !important;
+  }
+
+  .beyond-marquee-track {
+    animation: none !important;
+  }
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Long contact addresses must fit the inner width of the callouts. */
+a[href^="mailto:"] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  main > section {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The dotted field fades to blank paper before reaching the body copy. */
+.paper-hero {
+  position: relative;
+  isolation: isolate;
+}
+.paper-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--paper-grid);
+  mask-image: radial-gradient(ellipse 60% 90% at 80% 0%, black, transparent);
+}
