@@ -1,0 +1,24 @@
+.band {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--paper-grid);
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 82% at 50% 42%,
+    black 35%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 82% at 50% 42%,
+    black 35%,
+    transparent 96%
+  );
+}

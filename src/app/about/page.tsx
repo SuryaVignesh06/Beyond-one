@@ -11,6 +11,7 @@ import { StudioMockup } from "@/components/ui/StudioMockup";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/sections/CTASection";
+import styles from "./HowWeWork.module.css";
 
 export const metadata: Metadata = createPageMetadata({
   title: "About",
@@ -64,9 +65,20 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section surface="surface" ariaLabelledBy="philosophy-heading">
-        <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <Section
+        surface="surface"
+        ariaLabelledBy="philosophy-heading"
+        className={styles.band}
+      >
+        <div className={styles.backdrop} aria-hidden="true">
+          <span className={`${styles.orb} ${styles.orbGreen}`} />
+          <span className={`${styles.orb} ${styles.orbBlue}`} />
+          <span className={`${styles.orb} ${styles.orbOrange}`} />
+          <span className={styles.ring} />
+          <span className={styles.ringOuter} />
+        </div>
+        <Container className="relative z-10">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <SectionIntro
                 id="philosophy-heading"
@@ -76,15 +88,24 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-7 lg:pl-8">
-              <ul className="divide-y divide-border border-t border-border">
-                {studioPrinciples.map((principle) => (
-                  <li key={principle.title} className="py-6 md:py-7">
-                    <Heading as="h3" variant="card" className="text-ink">
-                      {principle.title}
-                    </Heading>
-                    <p className="type-body mt-2 max-w-[58ch] text-ink-secondary">
-                      {principle.description}
-                    </p>
+              <ul className="grid gap-4">
+                {studioPrinciples.map((principle, idx) => (
+                  <li
+                    key={principle.title}
+                    data-index={idx}
+                    className={styles.card}
+                  >
+                    <span className={styles.num} aria-hidden="true">
+                      0{idx + 1}
+                    </span>
+                    <div>
+                      <Heading as="h3" variant="card" className="text-ink">
+                        {principle.title}
+                      </Heading>
+                      <p className="type-body mt-1.5 max-w-[56ch] text-ink-secondary">
+                        {principle.description}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>

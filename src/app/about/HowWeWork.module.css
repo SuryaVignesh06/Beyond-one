@@ -1,0 +1,171 @@
+.band {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgb(6 51 41 / 0.1) 1px,
+    transparent 1.3px
+  );
+  background-size: 1.5rem 1.5rem;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.42;
+}
+
+.orbGreen {
+  width: 22rem;
+  height: 22rem;
+  left: -6rem;
+  top: -4rem;
+  background: rgb(7 81 63 / 0.34);
+}
+
+.orbBlue {
+  width: 20rem;
+  height: 20rem;
+  right: 8%;
+  top: -6rem;
+  background: rgb(26 31 251 / 0.2);
+}
+
+.orbOrange {
+  width: 18rem;
+  height: 18rem;
+  right: -4rem;
+  bottom: -5rem;
+  background: rgb(244 119 34 / 0.26);
+}
+
+.ring,
+.ringOuter {
+  position: absolute;
+  left: 16%;
+  top: 52%;
+  border-radius: 50%;
+  border: 1px dashed rgb(6 51 41 / 0.16);
+  translate: -50% -50%;
+}
+
+.ring {
+  width: 20rem;
+  height: 20rem;
+}
+
+.ringOuter {
+  width: 30rem;
+  height: 30rem;
+  border-color: rgb(244 119 34 / 0.18);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.15rem;
+  align-items: start;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow:
+    0 12px 28px -18px rgb(6 51 41 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  transition:
+    transform var(--duration-base) var(--ease-studio),
+    border-color var(--duration-fast) var(--ease-studio),
+    box-shadow var(--duration-base) var(--ease-studio);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--dot) 45%, transparent);
+  box-shadow:
+    0 20px 38px -18px rgb(6 51 41 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 1);
+}
+
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--dot);
+  background: color-mix(in srgb, var(--dot) 12%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--dot) 28%, transparent);
+  flex: none;
+}
+
+.card[data-index="0"] {
+  --dot: var(--paper-green);
+}
+
+.card[data-index="1"] {
+  --dot: var(--electric);
+}
+
+.card[data-index="2"] {
+  --dot: var(--color-accent);
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes driftGrid {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 1.5rem 1.5rem;
+  }
+}
+
+@keyframes spinRing {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    animation: driftGrid 18s linear infinite;
+  }
+  .orbGreen {
+    animation: floatOrb 12s ease-in-out infinite;
+  }
+  .orbBlue {
+    animation: floatOrb 16s ease-in-out -4s infinite reverse;
+  }
+  .orbOrange {
+    animation: floatOrb 14s ease-in-out -2s infinite;
+  }
+  .ring {
+    animation: spinRing 36s linear infinite;
+  }
+  .ringOuter {
+    animation: spinRing 52s linear infinite reverse;
+  }
+}

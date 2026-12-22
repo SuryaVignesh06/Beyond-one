@@ -10,6 +10,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PagesContact } from "./PagesContact";
+import styles from "./ContactPage.module.css";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Contact",
@@ -71,8 +72,13 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
   ];
 
   return (
-    <Section surface="canvas" spacing="compact" ariaLabelledBy="contact-heading">
-      <Container>
+    <Section
+      surface="canvas"
+      spacing="compact"
+      ariaLabelledBy="contact-heading"
+      className={styles.band}
+    >
+      <Container className="relative z-10">
         <div className="mx-auto grid max-w-[60rem] grid-cols-1 items-start gap-10 py-6 lg:grid-cols-12 lg:gap-12">
           <Reveal variant="up" className="space-y-6 lg:col-span-5 lg:pt-2">
             <div className="space-y-2.5">

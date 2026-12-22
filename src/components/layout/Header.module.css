@@ -32,17 +32,17 @@
 .bar > div > button {
   background: linear-gradient(
     180deg,
-    rgb(255 255 255 / 0.56) 0%,
-    rgb(255 255 255 / 0.36) 100%
+    rgb(255 255 255 / 0.54) 0%,
+    rgb(255 255 255 / 0.34) 100%
   );
-  border: 1px solid rgb(255 255 255 / 0.85);
-  backdrop-filter: blur(8px) saturate(150%);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.06),
-    0 8px 28px rgb(0 0 0 / 0.08),
-    inset 0 1px 1px rgb(255 255 255 / 0.92),
-    inset 0 -1px 1px rgb(0 0 0 / 0.04);
+    0 0 0 1px rgb(6 51 41 / 0.08),
+    0 14px 36px -8px rgb(6 51 41 / 0.16),
+    inset 0 1.5px 1px rgb(255 255 255 / 0.94),
+    inset 0 -1px 1px rgb(6 51 41 / 0.06);
   border-radius: var(--radius-pill);
 }
 .glass {
@@ -63,11 +63,12 @@
 }
 .glass a:hover,
 .glass a:focus-visible {
-  background: rgb(255 255 255 / 0.45);
+  background: rgb(255 255 255 / 0.52);
 }
 .glass a[aria-current] {
-  color: var(--paper-green);
-  background: rgb(7 81 63 / 0.09);
+  color: #ffffff;
+  background: var(--color-text);
+  box-shadow: 0 4px 14px -4px rgb(0 0 0 / 0.28);
 }
 .bar .cta {
   padding: 0.25rem 0.25rem 0.25rem 1rem;
@@ -100,8 +101,8 @@
 }
 .mobile::backdrop {
   background: var(--paper-dot);
-  backdrop-filter: blur(0.5rem);
   -webkit-backdrop-filter: blur(0.5rem);
+  backdrop-filter: blur(0.5rem);
 }
 :global(body):has(.mobile[open]) {
   overflow: hidden;
@@ -160,8 +161,12 @@
   transform: scaleX(0);
   transition: transform var(--duration-base) var(--ease-studio);
 }
-.glass a:is([aria-current], :focus-visible, :hover)::before {
+.glass a:is(:focus-visible, :hover)::before {
   transform: scaleX(1);
+}
+.glass a[aria-current]::before {
+  transform: scaleX(0);
+  opacity: 0;
 }
 .home,
 .bar .cta {

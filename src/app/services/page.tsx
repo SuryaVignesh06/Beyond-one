@@ -78,11 +78,11 @@ export default function ServicesPage() {
                   className={`${styles.card} ${styles.cardMain}`}
                 >
                   <Image
-                    src="/studio/service-branding.jpg"
-                    alt="Branding and identity direction desk"
-                    width={960}
-                    height={720}
-                    sizes="(max-width: 1023px) 100vw, 34vw"
+                    src="/editorial/6.webp"
+                    alt="Branding and identity editorial artwork"
+                    width={307}
+                    height={307}
+                    unoptimized
                     priority
                   />
                   <span className={styles.cardLabel}>
@@ -96,11 +96,11 @@ export default function ServicesPage() {
                   className={`${styles.card} ${styles.cardSide}`}
                 >
                   <Image
-                    src="/studio/service-websites.jpg"
-                    alt="Responsive website design preview"
-                    width={720}
-                    height={900}
-                    sizes="(max-width: 1023px) 50vw, 24vw"
+                    src="/studio/site-preview.webp"
+                    alt="Beyond One website homepage preview"
+                    width={1280}
+                    height={856}
+                    unoptimized
                     priority
                   />
                   <span className={styles.cardLabel}>
@@ -114,11 +114,11 @@ export default function ServicesPage() {
                   className={`${styles.card} ${styles.cardLower}`}
                 >
                   <Image
-                    src="/studio/service-marketing.jpg"
-                    alt="Campaign and social media creative"
-                    width={960}
-                    height={600}
-                    sizes="(max-width: 1023px) 50vw, 28vw"
+                    src="/editorial/1.webp"
+                    alt="Campaign and digital marketing editorial artwork"
+                    width={307}
+                    height={307}
+                    unoptimized
                     priority
                   />
                   <span className={styles.cardLabel}>
