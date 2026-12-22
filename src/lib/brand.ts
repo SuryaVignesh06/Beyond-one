@@ -1,8 +1,9 @@
 export const BRAND = {
   name: "Beyond One",
-  logoSrc: "/brand/beyond-one-pattern.png",
-  logoWidth: 1575,
-  logoHeight: 998,
+  logoSrc: "/brand/beyond-one-logo.png",
+  illustrationSrc: "/brand/illustration.webp",
+  logoWidth: 261,
+  logoHeight: 137,
   nav: [
     { label: "Services", href: "/services" },
     { label: "About", href: "/about" },

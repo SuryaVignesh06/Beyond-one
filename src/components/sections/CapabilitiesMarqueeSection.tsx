@@ -1,45 +1,44 @@
-const CAPABILITY_ITEMS = [
-  "Brand Strategy",
-  "Visual Identity",
-  "Design Systems",
-  "UI/UX Design",
-  "Web Development",
-  "Responsive Craft",
-  "SEO Foundations",
-  "Campaign Creative",
-  "Social Content",
-  "Video Direction",
-  "Brand Guidelines",
-  "Launch Support",
-];
+import { Check, Circle, Pause, Play } from "lucide-react";
+import { capabilities } from "@/content/partnership";
+import { site } from "@/config/site";
+import styles from "./CTASection.module.css";
 
-/**
- * Pure-CSS infinite marquee of Beyond One's verified capabilities.
- * Zero JavaScript, pauses on hover, respects prefers-reduced-motion.
- */
 export function CapabilitiesMarqueeSection() {
-  const loop = [...CAPABILITY_ITEMS, ...CAPABILITY_ITEMS];
-
   return (
-    <section
-      aria-label="Core capabilities"
-      className="beyond-marquee overflow-hidden border-y border-border bg-surface py-5"
-    >
-      <div className="beyond-marquee-track items-center gap-8 md:gap-12">
-        {loop.map((item, idx) => (
-          <span
-            key={`${item}-${idx}`}
-            aria-hidden={idx >= CAPABILITY_ITEMS.length}
-            className="inline-flex shrink-0 items-center gap-8 text-[0.9375rem] font-semibold tracking-[-0.01em] text-brand-deep md:gap-12"
-          >
-            <span>{item}</span>
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-accent"
-            />
-          </span>
+    <div className={styles.marquee}>
+      <p>From a first sketch to a live campaign</p>
+      <label>
+        <input
+          type="checkbox"
+          aria-label="Pause capability animation"
+          className="sr-only"
+        />
+        <Pause aria-hidden size={16} />
+        <Play aria-hidden size={16} />
+      </label>
+      <div className={styles.belt}>
+        {[Circle, Check].map((Icon, i) => (
+          <div className={styles.mask} key={i} aria-hidden={i === 1}>
+            <div className="beyond-marquee-track">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className={styles.strip}
+                  aria-hidden={copy === 1}
+                >
+                  {capabilities.map((item) => (
+                    <span key={item}>
+                      <Icon size={16} aria-hidden />
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         ))}
+        <strong aria-hidden>{site.name}</strong>
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+import { deliverableId } from "@/content/services";
 import type { ServiceItem } from "@/types/content";
 import { approvedProjects } from "@/content/projects";
 import { services } from "@/content/services";
@@ -9,6 +10,9 @@ import { Button, TextLink } from "@/components/ui/Button";
 import { ServiceArtwork } from "@/components/ui/Artwork";
 import { FAQAccordionSection } from "@/components/sections/FAQAccordionSection";
 import { CTASection } from "@/components/sections/CTASection";
+import { BrandArc } from "./BrandArc";
+import { BRAND } from "@/lib/brand";
+import Image from "@/components/ui/SiteImage";
 
 interface ServiceDetailTemplateProps {
   service: ServiceItem;
@@ -27,37 +31,43 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
         spacing="hero"
         ariaLabelledBy="service-hero-heading"
       >
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-5 lg:col-span-6">
-              <p className="type-meta font-semibold text-brand">Service</p>
-              <Heading
-                as="h1"
-                variant="hero"
-                id="service-hero-heading"
-                className="text-ink"
-              >
-                {service.title}
-              </Heading>
-              <p className="type-subheading text-brand-deep">
-                {service.tagline}
-              </p>
-              <p className="type-lead max-w-[52ch] text-ink-secondary">
-                {service.detailIntro}
-              </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-                <Button href={`/contact?service=${service.id}`}>
-                  Discuss {service.shortTitle.toLowerCase()}
-                </Button>
-                <TextLink href="/services">All services</TextLink>
+        {service.id === "branding" ? (
+          <Container size="wide" className="overflow-x-clip">
+            <BrandArc branding />
+          </Container>
+        ) : (
+          <Container>
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="space-y-5 lg:col-span-6">
+                <p className="studio-kicker">Service</p>
+                <Heading
+                  as="h1"
+                  variant="hero"
+                  id="service-hero-heading"
+                  className="text-ink"
+                >
+                  {service.title}
+                </Heading>
+                <p className="type-subheading text-brand-deep">
+                  {service.tagline}
+                </p>
+                <p className="type-lead max-w-[52ch] text-ink-secondary">
+                  {service.detailIntro}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+                  <Button href={`/contact?service=${service.id}`}>
+                    Discuss {service.shortTitle.toLowerCase()}
+                  </Button>
+                  <TextLink href="/services">All services</TextLink>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <ServiceArtwork serviceId={service.id} />
               </div>
             </div>
-
-            <div className="lg:col-span-6">
-              <ServiceArtwork serviceId={service.id} />
-            </div>
-          </div>
-        </Container>
+          </Container>
+        )}
       </Section>
 
       <Section surface="surface" ariaLabelledBy="deliverables-heading">
@@ -67,8 +77,29 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
               <SectionIntro
                 id="deliverables-heading"
                 title="What's included."
-                lead="Scoped around what your team actually needs — clear deliverables agreed before work starts."
+                lead={
+                  service.id === "branding"
+                    ? "We agree on the files and guidance your team needs before we start designing."
+                    : "Scoped around what your team actually needs — clear deliverables agreed before work starts."
+                }
               />
+              {service.id === "branding" && (
+                <figure className="mt-8 max-w-sm">
+                  <Image
+                    src={BRAND.logoSrc}
+                    unoptimized
+                    className="studio-mark"
+                    width={BRAND.logoWidth}
+                    height={BRAND.logoHeight}
+                    alt="Beyond One wordmark with an orange One tab and green outline"
+                    sizes="(max-width: 768px) 90vw, 384px"
+                  />
+                  <figcaption className="type-meta mt-4 text-ink-secondary">
+                    In our own identity, the narrow lettering keeps the name
+                    compact. The orange tab draws attention to One.
+                  </figcaption>
+                </figure>
+              )}
               {service.videoNote ? (
                 <p className="type-meta mt-6 border-l-2 border-accent pl-4 text-ink-secondary">
                   {service.videoNote}
@@ -81,6 +112,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
                 {service.deliverables.map((item) => (
                   <li
                     key={item.title}
+                    id={deliverableId(item.title)}
                     className="grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:gap-6"
                   >
                     <Heading

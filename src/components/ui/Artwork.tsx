@@ -1,39 +1,26 @@
+import { StudioMockup } from "./StudioMockup";
 import Image from "@/components/ui/SiteImage";
 import type { ServiceId } from "@/types/content";
-
-const SERVICE_MEDIA: Record<ServiceId, { src: string; alt: string }> = {
-  branding: {
-    src: "/studio/service-branding.jpg",
-    alt: "Overhead flat-lay of forest-green paper swatches, grid notebook, matte black pen, and warm orange color chip on warm stone surface",
-  },
-  websites: {
-    src: "/studio/service-websites.jpg",
-    alt: "Minimalist aluminum laptop on a travertine desk displaying a clean architectural grid layout in white, forest green, and orange",
-  },
-  "digital-marketing": {
-    src: "/studio/service-marketing.jpg",
-    alt: "Curated creative moodboard on an off-white studio wall with forest-green geometric prints, sunlit photography, and an orange graphic accent",
-  },
-};
 
 interface ServiceArtworkProps {
   serviceId: ServiceId;
   className?: string;
 }
 
-export function ServiceArtwork({ serviceId, className = "" }: ServiceArtworkProps) {
-  const media = SERVICE_MEDIA[serviceId];
-
+export function ServiceArtwork({
+  serviceId,
+  className = "",
+}: ServiceArtworkProps) {
   return (
-    <div
-      className={`media-zoom relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-media)] border border-border bg-surface ${className}`.trim()}
-    >
-      <Image
-        src={media.src}
-        alt={media.alt}
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1248px) 33vw, 400px"
-        className="object-cover"
+    <div className={className}>
+      <StudioMockup
+        visual={
+          serviceId === "branding"
+            ? "identity"
+            : serviceId === "websites"
+              ? "web"
+              : "campaign"
+        }
       />
     </div>
   );
@@ -66,4 +53,3 @@ export function ShowcaseBannerArtwork() {
     </div>
   );
 }
-

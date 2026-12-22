@@ -1,0 +1,203 @@
+/* Full-viewport counter-scrolling gallery starting cleanly below the sticky navbar */
+.band {
+  position: relative;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+  min-height: 100svh;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(5.25rem, 6.5vw, 5.75rem) 0 clamp(1rem, 2.2vh, 1.65rem);
+  background: var(--paper);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+:global(.editorial) .band {
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.rail {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 0.9rem;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding-right: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.tile {
+  flex: none;
+  width: clamp(4.5rem, 6.9vw, 6.4rem);
+  aspect-ratio: 1;
+  border-radius: clamp(0.75rem, 1.15vw, 1.05rem);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid rgb(25 25 25 / 0.06);
+  box-shadow: 0 10px 24px -14px rgb(6 51 41 / 0.22);
+  transform: translateY(var(--shift, 0px));
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 2vh, 1.5rem) var(--gutter);
+  text-align: center;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.45rem 0.95rem;
+  margin-bottom: 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 24px -12px rgb(6 51 41 / 0.18);
+  --outline-size: 1px;
+}
+
+.badge img {
+  width: 3.4rem;
+  height: auto;
+  display: block;
+}
+
+.center .title {
+  font-size: clamp(2.1rem, 4.4vw, 3.65rem);
+  font-weight: 720;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  color: var(--color-text);
+  margin-inline: auto;
+  max-width: none;
+  opacity: 1;
+  filter: none;
+  animation: none;
+}
+
+.lineTop,
+.lineAccent {
+  display: block;
+}
+
+.lineTop {
+  color: var(--color-text);
+}
+
+.lineAccent {
+  color: var(--paper-green);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) {
+    .lineAccent {
+      background: linear-gradient(
+        98deg,
+        var(--paper-green) 0%,
+        var(--electric) 45%,
+        var(--color-accent) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+.sub,
+.desc {
+  margin: 0.7rem auto 0;
+  max-width: 44ch;
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  line-height: 1.48;
+  color: var(--color-text-secondary);
+}
+
+.ctaWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+@keyframes scroll-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Continuous nonstop counter-scrolling — mouse hover NEVER pauses */
+@media (prefers-reduced-motion: no-preference) {
+  .forward {
+    animation: scroll-left 34s linear infinite;
+  }
+  .reverse {
+    animation: scroll-right 38s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    justify-content: center;
+  }
+  .group:last-child {
+    display: none;
+  }
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .tile {
+    transform: none;
+  }
+}

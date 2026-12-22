@@ -1,63 +1,54 @@
 import type { CSSProperties } from "react";
-import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
+import Image from "@/components/ui/SiteImage";
+
 import {
   Aperture,
   Box,
   Camera,
   Command,
-  Globe,
+  Eye,
   Layers,
-  MousePointer2,
+  Palette,
   PenTool,
+  PlusCircle,
   Shapes,
-  Video,
 } from "lucide-react";
 import { homeFaqs } from "@/content/faqs";
-import { services } from "@/content/services";
+
 import { studioPrinciples } from "@/content/studio";
 import { BRAND } from "@/lib/brand";
 import { Heading } from "@/components/ui/Heading";
 import { Button, TextLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import {
-  Journey,
-  Spotlight,
-  ProcessRail,
-} from "@/components/sections/EditorialMotion";
+import { Journey } from "@/components/sections/EditorialMotion";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FAQAccordionSection } from "@/components/sections/FAQAccordionSection";
 import { PaperCraft } from "@/components/ui/PaperCraft";
+import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
+import { GrowthStory } from "@/components/sections/GrowthStory";
+import { ProcessStepsSection } from "@/components/sections/ProcessStepsSection";
+import { ChallengesSection } from "@/components/sections/ChallengesSection";
+import { BenefitsGridSection } from "@/components/sections/BenefitsGridSection";
+import { ApproachComparisonSection } from "@/components/sections/ApproachComparisonSection";
+import { CTASection } from "@/components/sections/CTASection";
 import "./editorial.css";
 
 const fan = [0, 1, 2, 3, 4, 5, 6];
-const folder = [10, 11, 12, 14, 8, 7];
+const folder = [15, 8, 13, 14, 7, 10, 6, 12];
 const icons = [
+  PenTool,
+  Palette,
   Aperture,
+  Layers,
   Box,
   Camera,
-  Command,
-  Globe,
-  Layers,
-  MousePointer2,
-  PenTool,
   Shapes,
-  Video,
+  Command,
 ];
 
 function Art({ id }: { id: number }) {
-  if (id === 9)
-    return (
-      <Image
-        className="studio-mark"
-        src={BRAND.logoSrc}
-        width={BRAND.logoWidth}
-        height={BRAND.logoHeight}
-        alt=""
-        sizes="(max-width: 767px) 88vw, 600px"
-      />
-    );
   return (
     <Image
       src={`/editorial/${id}.webp`}
@@ -113,15 +104,6 @@ function Symbols() {
     </div>
   );
 }
-function Ribbon({ cards }: { cards: number[] }) {
-  return (
-    <div className="ribbon" aria-hidden="true">
-      {cards.map((id) => (
-        <Art id={id} key={id} />
-      ))}
-    </div>
-  );
-}
 function Intro() {
   return (
     <Journey>
@@ -147,24 +129,7 @@ function Intro() {
           </TextLink>
         </div>
       </section>
-      <section className="intro chapter">
-        <Reveal>
-          <p className="eyebrow">Beyond One</p>
-          <Heading>
-            One studio for <em>your brand,</em> website and campaigns.
-          </Heading>
-          <p>
-            Start with a new identity, a website redesign or a campaign. We
-            shape the work around what your audience needs to see and do.
-          </p>
-          <Button href="/about">About the studio</Button>
-        </Reveal>
-        <div className="landing" data-end="" aria-hidden="true">
-          {fan.slice(2).map((id) => (
-            <Art key={id} id={id} />
-          ))}
-        </div>
-      </section>
+      <GrowthStory />
     </Journey>
   );
 }
@@ -176,19 +141,34 @@ function Studio() {
           Customers might find you in a feed, on a shelf or through a search.
           They should recognize you wherever they land.
         </Heading>
-        <Deck cards={folder} />
+        <Deck cards={folder.slice(0, 6)} />
       </div>
       <section className="vision chapter">
-        <Reveal>
-          <p className="eyebrow">Our approach</p>
+        <Reveal className="vision-copy">
+          <div className="vision-meta">
+            <span className="vision-badge" aria-hidden="true">
+              <Eye size={17} strokeWidth={1.6} />
+            </span>
+            <p className="studio-kicker">Our approach</p>
+          </div>
           <Heading>{studioPrinciples[0].title}.</Heading>
           <p>{studioPrinciples[0].description}</p>
-          <TextLink href="/about">How we work</TextLink>
+          <Link href="/about" className="vision-pill">
+            How we work
+          </Link>
           <Symbols />
         </Reveal>
         <div className="folder">
-          <span>Beyond One</span>
-          <strong>Studio collection</strong>
+          <div className="folder-head">
+            <span>Beyond One</span>
+            <Link href="/contact" className="folder-create">
+              <PlusCircle size={14} strokeWidth={2} aria-hidden="true" />
+              Start
+            </Link>
+          </div>
+          <div className="folder-tab">
+            <strong>Studio collection</strong>
+          </div>
           <div data-end="" className="collection" aria-hidden="true">
             {folder.map((id) => (
               <Art key={id} id={id} />
@@ -199,132 +179,23 @@ function Studio() {
     </Journey>
   );
 }
-function Chapters() {
-  return (
-    <>
-      <section className="community chapter">
-        <Ribbon cards={[...folder, ...fan]} />
-        <Reveal>
-          <Heading>Bring us in at any stage.</Heading>
-          <p>
-            We can build on the identity you have or start with a blank page.
-          </p>
-        </Reveal>
-        <Ribbon cards={[9, 12, 6, 15, 3, 13, 10, 7, 14, 11, 0, 5, 8]} />
-      </section>
-      <section className="stories chapter" id="services">
-        <p className="eyebrow">Services</p>
-        <Heading>How we bring your brand to life.</Heading>
-        <div className="pairs">
-          {services.map((s, i) => (
-            <Reveal key={s.id}>
-              <Link className="story" href={s.href}>
-                <div>
-                  {i === 0 ? (
-                    <Ribbon cards={[5, 2, 1]} />
-                  ) : (
-                    <Art id={i === 1 ? 13 : 14} />
-                  )}
-                </div>
-                <h3 className="type-card">{s.title}</h3>
-                <p>{s.tagline}</p>
-                <span>{s.ctaLabel} ↗</span>
-              </Link>
-            </Reveal>
-          ))}
-          <Reveal>
-            <div className="story">
-              <Video aria-hidden="true" />
-              <Heading as="h3" variant="subheading">
-                Video for your campaign.
-              </Heading>
-              <p>
-                Need motion for a website or social launch? Include video in
-                your project brief.
-              </p>
-              <Button href="/contact" variant="on-dark">
-                Discuss video
-              </Button>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-      <ProcessRail />
-      <Symbols />
-      <div className="gallery" aria-hidden="true">
-        {[14, 10, 3, 7, 6, 1, 5, 9, 13, 4, 12, 0, 8, 11, 15].map((id) => (
-          <Art id={id} key={id} />
-        ))}
-      </div>
-      <section className="options chapter">
-        <div>
-          <p className="eyebrow">Project planning</p>
-          <Heading>Where to start</Heading>
-          <p>
-            Choose a service to see what’s included. We’ll agree on scope,
-            timing and cost after reviewing your brief.
-          </p>
-        </div>
-        <div>
-          {services.map((s) => (
-            <Link key={s.id} href={s.href}>
-              <span className="type-card">{s.title}</span>
-              {s.highlights[0]} ↗
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-}
 export default function HomePage() {
   return (
     <div className="editorial">
       <Intro />
-      <section className="feature chapter">
-        <Reveal>
-          <p className="eyebrow">Studio highlights</p>
-          <Heading>Explore our services.</Heading>
-        </Reveal>
-        <Spotlight />
-      </section>
-      <section className="capabilities chapter">
-        <Heading variant="subheading">What we make.</Heading>
-        <div>
-          {services
-            .flatMap((s) => s.highlights.slice(1, 3))
-            .map((h) => (
-              <span key={h}>{h}</span>
-            ))}
-        </div>
-      </section>
+      <ChallengesSection />
+      <BenefitsGridSection />
+      <ServiceShowcase />
       <Studio />
+      <ProcessStepsSection />
       <SelectedWorkSection />
-      <Chapters />
+      <ApproachComparisonSection />
       <TestimonialsSection />
-      <FAQAccordionSection items={homeFaqs} title="Project FAQs" />
-      <div className="lime" aria-hidden="true">
-        <div>
-          Branding <Art id={3} /> Websites <Art id={5} /> Digital marketing{" "}
-          <Art id={10} /> Video <Art id={7} />
-        </div>
-        <Symbols />
-      </div>
-      <div className="closing">
-        <section data-surface="dark">
-          <Art id={8} />
-          <Heading>Let’s talk about your project.</Heading>
-          <Button href="/contact" variant="on-dark">
-            Start a project
-          </Button>
-        </section>
-        <section>
-          <Art id={9} />
-          <Heading>Meet Beyond One.</Heading>
-          <Button href="/about">About the studio</Button>
-        </section>
-      </div>
+      <FAQAccordionSection
+        items={homeFaqs}
+        title="Frequently asked questions"
+      />
+      <CTASection projectPicker primaryLabel="Let’s connect" />
     </div>
   );
 }
-

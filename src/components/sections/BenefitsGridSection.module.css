@@ -1,0 +1,156 @@
+/* Compact viewport-fit centered grid with distinct per-icon colors */
+.band {
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--color-surface);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.rails {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 2.2vw, 2rem);
+  padding-top: clamp(1.75rem, 3.2vw, 2.6rem);
+  border-inline: 1px dashed rgb(25 25 25 / 0.1);
+}
+
+.intro {
+  text-align: center;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding-bottom: clamp(1.1rem, 2vw, 1.5rem);
+  border-bottom: 1px dashed rgb(25 25 25 / 0.1);
+}
+
+.intro h2 {
+  font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--color-text);
+}
+
+.intro p {
+  margin: 0.45rem auto 0;
+  max-width: 48ch;
+  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1.25rem, 2.2vw, 1.85rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(1.35rem, 2.6vw, 2rem);
+  border-bottom: 1px dashed rgb(25 25 25 / 0.1);
+}
+
+@media (min-width: 38rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+}
+
+.art {
+  width: 4.65rem;
+  height: 4rem;
+  margin-bottom: 0.15rem;
+  transition: transform var(--duration-base) var(--ease-studio);
+}
+
+.item:hover .art {
+  transform: translateY(-5px) scale(1.06);
+}
+
+/* Continuous gentle living ambient animations on spot illustrations */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+@keyframes float-alt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item:nth-child(odd) .art {
+    animation: float-slow 4.2s ease-in-out infinite;
+  }
+  .item:nth-child(even) .art {
+    animation: float-alt 4.6s ease-in-out infinite;
+  }
+  .item:nth-child(2) .art {
+    animation-delay: -0.9s;
+  }
+  .item:nth-child(3) .art {
+    animation-name: pulse-gentle;
+    animation-duration: 3.8s;
+    animation-delay: -1.4s;
+  }
+  .item:nth-child(4) .art {
+    animation-delay: -2.1s;
+  }
+  .item:nth-child(5) .art {
+    animation-delay: -0.5s;
+  }
+  .item:nth-child(6) .art {
+    animation-name: pulse-gentle;
+    animation-duration: 4.4s;
+    animation-delay: -1.8s;
+  }
+}
+
+.title {
+  font-size: 1.08rem;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.item p {
+  max-width: 28ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(1.1rem, 2vw, 1.5rem);
+}

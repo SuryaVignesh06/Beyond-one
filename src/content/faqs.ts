@@ -5,7 +5,7 @@ export const homeFaqs: FAQItem[] = [
     id: "services",
     question: "What services does Beyond One offer?",
     answer:
-      "Branding, websites and digital marketing, with video and supporting content considered as part of a project scope.",
+      "We design brand identities, build websites and plan digital campaigns. We can also create short videos for social posts and launches.",
   },
   {
     id: "existing-brand",
@@ -17,7 +17,7 @@ export const homeFaqs: FAQItem[] = [
     id: "combine-services",
     question: "Can we combine services?",
     answer:
-      "Yes. We can discuss a combined scope covering identity, website design and marketing during the initial conversation.",
+      "Yes. For a launch, for example, we can design the identity, build the landing page and prepare social posts from one brief.",
   },
   {
     id: "pricing",

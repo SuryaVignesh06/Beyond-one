@@ -1,88 +1,71 @@
+import { Reveal } from "@/components/ui/Reveal";
+import Link from "next/link";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Image from "@/components/ui/SiteImage";
 import { BRAND } from "@/lib/brand";
-import Link from "next/link";
 import { getFooterLinks, site } from "@/config/site";
 import { Container } from "@/components/ui/Container";
+import styles from "./Footer.module.css";
 
 export function Footer() {
   const { studio, services } = getFooterLinks();
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-surface text-ink">
-      <Container>
-        <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-12 md:gap-8 md:py-16">
-          <div className="space-y-4 md:col-span-5">
-            <Link
-              href="/"
-              aria-label={`${site.name} home`}
-              className="inline-flex min-h-[44px] items-center rounded-control"
-            >
+    <footer className={styles.footer}>
+      <Container size="wide">
+        <div className={styles.watermark} data-name={site.name} aria-hidden />
+        <Reveal className={styles.layout}>
+          <div className={styles.identity}>
+            <Link href="/" aria-label={site.name + " home"}>
               <Image
                 src={BRAND.logoSrc}
+                className="studio-mark"
+                unoptimized
                 width={BRAND.logoWidth}
                 height={BRAND.logoHeight}
-                sizes="128px"
                 alt={site.name}
-                className="h-auto w-32"
               />
             </Link>
-            <p className="max-w-[38ch] text-[0.9375rem] leading-relaxed text-ink-secondary">
-              A creative studio for branding, websites and digital marketing.
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex min-h-[44px] items-center text-[0.9375rem] font-semibold text-ink underline decoration-control-border underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
-            >
-              {site.email}
-            </a>
+            <p>Branding, websites and digital marketing.</p>
           </div>
-
-          <div className="grid grid-cols-2 gap-8 md:col-span-7 md:grid-cols-2 lg:pl-16">
-            <div>
-              <h2 className="text-[0.875rem] font-semibold text-ink">Studio</h2>
-              <ul className="mt-4 space-y-1">
-                {studio.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="inline-flex min-h-[44px] items-center text-[0.9375rem] text-ink-secondary transition-colors hover:text-brand"
-                    >
-                      {item.label}
-                    </Link>
+          {[
+            { name: "Studio", items: studio },
+            { name: "Services", items: services },
+          ].map(({ name, items }) => (
+            <nav key={name} aria-label={"Footer " + name}>
+              <h2 className="type-meta">{name}</h2>
+              <ul>
+                {items.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link href={href}>{label}</Link>
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div>
-              <h2 className="text-[0.875rem] font-semibold text-ink">
-                Services
-              </h2>
-              <ul className="mt-4 space-y-1">
-                {services.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="inline-flex min-h-[44px] items-center text-[0.9375rem] text-ink-secondary transition-colors hover:text-brand"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </nav>
+          ))}
+          <div className={styles.connect}>
+            <h2>Get in touch</h2>
+            <p>Have a project in mind? Tell us about it.</p>
+            <Link href="/contact">
+              Start a project <ArrowUpRight aria-hidden size={18} />
+            </Link>
+            <a href={"mailto:" + site.email}>{site.email}</a>
+            {site.socials.map(({ label, href }) => (
+              <a key={label} href={href}>
+                {label}
+                <ArrowUpRight size={16} aria-hidden />
+              </a>
+            ))}
           </div>
-        </div>
-
-        <div className="flex flex-col gap-2 border-t border-border py-6 text-[0.875rem] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {year} {site.name}. All rights reserved.
-          </p>
-          <p>Branding, websites &amp; digital marketing.</p>
+        </Reveal>
+        <div className={`type-meta ${styles.base}`}>
+          <span>
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </span>
+          <a href="#top">
+            Back to top <ArrowUp size={16} aria-hidden />
+          </a>
         </div>
       </Container>
     </footer>
   );
 }
-

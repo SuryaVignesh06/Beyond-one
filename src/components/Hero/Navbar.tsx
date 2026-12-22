@@ -50,18 +50,21 @@ export function Navbar() {
         >
           <Image
             src={BRAND.logoSrc}
+            unoptimized
             alt={BRAND.name}
             width={BRAND.logoWidth}
             height={BRAND.logoHeight}
             priority
-            className="h-9 w-auto object-contain md:h-11"
+            className="studio-mark h-9 w-auto object-contain md:h-11"
           />
         </Link>
 
         {/* Center: glassmorphism pill nav */}
         <div
           className={`hidden items-center gap-6 rounded-full border border-white/20 px-7 md:flex lg:gap-8 ${
-            scrolled ? "scale-[0.96] backdrop-blur-[24px]" : "scale-100 backdrop-blur-[18px]"
+            scrolled
+              ? "scale-[0.96] backdrop-blur-[24px]"
+              : "scale-100 backdrop-blur-[18px]"
           } transition-all duration-300 ease-[var(--ease-studio)]`}
           style={{
             height: "52px",
@@ -120,7 +123,9 @@ export function Navbar() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-controls="hero-mobile-menu"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
         >
           {menuOpen ? (
@@ -182,4 +187,3 @@ export function Navbar() {
     </header>
   );
 }
-

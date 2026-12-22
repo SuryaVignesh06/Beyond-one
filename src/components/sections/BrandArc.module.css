@@ -1,0 +1,183 @@
+.intro {
+  container-type: inline-size;
+  text-align: center;
+}
+.intro .label {
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+.intro .title {
+  font-size: var(--type-display);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin-inline: auto;
+}
+.title span {
+  color: var(--iris);
+  display: block;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) {
+    .title span {
+      background: linear-gradient(
+        100deg,
+        var(--paper-green) 0%,
+        var(--electric) 36%,
+        var(--iris) 66%,
+        var(--color-accent) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+  }
+}
+.intro .title + .lead {
+  max-width: 53ch;
+  margin: 1rem auto 1.5rem;
+  text-wrap: balance;
+  color: var(--color-text-secondary);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+/* The viewer sits at the centre of the cylinder. The tile chord is
+   2r tan(step/2), less the paper gutter between adjacent prints. */
+.arc {
+  --radius: 30cqw;
+  --step: 17deg;
+  --gutter-size: 0.8cqw;
+  perspective: var(--radius);
+  overflow: clip;
+  position: relative;
+  height: 40cqw;
+  margin-inline: min(0px, calc((100% - min(100vw, 90rem)) / 2));
+  margin-top: 0.5rem;
+  pointer-events: none;
+}
+.arc > span {
+  --angle: calc(var(--offset) * var(--step));
+  width: calc(2 * var(--radius) * tan(var(--step) / 2) - var(--gutter-size));
+  height: 16cqw;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5% / 3%;
+  transform-origin: 50% 50% var(--radius);
+  transform: translate(-50%, -50%) rotateY(var(--angle));
+}
+/* Counter the horizontal magnification of the outside prints. */
+.arc img {
+  grid-area: 1 / 1;
+  position: absolute;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(max(0.45, cos(var(--angle))));
+}
+@container (min-width: 42rem) {
+  .title span {
+    display: inline;
+  }
+  .arc {
+    --radius: 17cqw;
+    --step: 11deg;
+    --gutter-size: 0.24cqw;
+    height: min(21cqw, 30svh);
+    margin-top: -0.5rem;
+  }
+  .arc > span {
+    height: min(6.2cqw, 9svh);
+  }
+}
+.reel {
+  position: relative;
+  /* A full turn is sixteen evenly timed prints. */
+  --period: 36s;
+}
+.toggle {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+.toggle:is(:hover, :focus-visible) {
+  color: var(--paper);
+  background: var(--paper-green);
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .toggle {
+    display: grid;
+  }
+  .reel {
+    padding-bottom: max(0rem, calc(3rem - 11cqw));
+  }
+  .reel[data-in-view][data-paused="false"] {
+    --playback: running;
+  }
+  .arc > span,
+  .arc img {
+    animation: turn var(--period) linear infinite;
+    animation-delay: calc((var(--offset) - 8) * var(--period) / 16);
+    animation-play-state: var(--playback, paused);
+  }
+  .arc img {
+    animation-name: crop;
+  }
+}
+@container (min-width: 42rem) {
+  .reel {
+    padding-bottom: max(0rem, calc(3rem - min(7cqw, 10svh)));
+  }
+}
+/* The wrap happens behind the viewer, outside the clipped opening. */
+@keyframes turn {
+  from {
+    transform: translate(-50%, -50%) rotateY(calc(8 * var(--step)));
+  }
+  to {
+    transform: translate(-50%, -50%) rotateY(calc(-8 * var(--step)));
+  }
+}
+@keyframes crop {
+  0%,
+  12.5%,
+  87.5%,
+  100% {
+    transform: scaleX(0.45);
+  }
+  25%,
+  75% {
+    transform: scaleX(max(0.45, cos(4 * var(--step))));
+  }
+  37.5%,
+  62.5% {
+    transform: scaleX(cos(2 * var(--step)));
+  }
+  50% {
+    transform: scaleX(1);
+  }
+}

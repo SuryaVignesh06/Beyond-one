@@ -1,0 +1,219 @@
+.canvas {
+  width: 100%;
+  max-width: 36rem;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--radius-feature);
+  background: var(--paper-crease);
+}
+.canvas[data-visual="social"],
+.canvas[data-visual="campaign"] {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      rgb(255 255 255 / 0.08),
+      transparent 72%
+    ),
+    #111312;
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.5);
+}
+.canvas[data-visual="web"] {
+  background:
+    radial-gradient(
+      ellipse 75% 60% at 25% 0%,
+      rgb(120 155 255 / 0.32),
+      transparent 70%
+    ),
+    var(--electric);
+  box-shadow: 0 24px 60px -28px rgb(26 31 251 / 0.45);
+}
+.canvas[data-visual="identity"] {
+  background: var(--color-surface);
+}
+.canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle,
+      rgb(255 255 255 / 0.14) 0.055rem,
+      transparent 0.08rem
+    )
+    center/1.1rem 1.1rem;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.canvas > * {
+  grid-area: 1/1;
+}
+.prints {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.prints img {
+  width: 47%;
+  border-radius: var(--radius-media);
+  box-shadow: var(--shadow-device);
+  transform: rotate(-14deg) translateX(-15%);
+}
+.prints img:last-child {
+  transform: rotate(14deg) translateX(15%);
+}
+.phone {
+  width: 43cqw;
+  aspect-ratio: 0.5;
+  border-radius: 7cqw;
+  background: var(--color-brand-deep);
+  border: 0.45cqw solid var(--device-highlight);
+  box-shadow:
+    inset 0 0 0 0.3cqw var(--device-rim),
+    var(--shadow-device);
+  padding: 1.42cqw;
+  transform: rotate(4deg);
+}
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 5.4cqw;
+  background: var(--paper);
+  color: var(--color-text);
+  font-size: 2.15cqw;
+  line-height: 1.25;
+}
+.screen > div:not(.post, .caption) {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  padding: 1.2cqw 2cqw;
+}
+.screen svg {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  stroke-width: 1.8;
+}
+.status {
+  justify-content: end;
+  position: relative;
+}
+.status svg {
+  width: 2.5cqw;
+  height: 2.5cqw;
+}
+.status i {
+  position: absolute;
+  left: 36%;
+  width: 28%;
+  height: 55%;
+  background: var(--color-brand-deep);
+  border-radius: var(--radius-pill);
+}
+.feed {
+  font-size: 3.8cqw;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+.profile {
+  font-weight: 650;
+}
+.profile img {
+  width: 4.5cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.feed svg:first-child,
+.tools svg:last-child,
+.profile svg {
+  margin-left: auto;
+}
+.post img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.caption {
+  padding: 0.5cqw 2cqw 1.5cqw;
+}
+.dock {
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+.screen::after {
+  content: "";
+  width: 32%;
+  height: 0.6cqw;
+  margin: 1cqw auto;
+  background: var(--color-text);
+  border-radius: var(--radius-pill);
+}
+.browser {
+  background: var(--paper);
+  width: 90%;
+  border-radius: 2cqw;
+  overflow: hidden;
+  box-shadow: var(--shadow-device);
+  transform: rotate(-4deg);
+}
+.chrome {
+  display: flex;
+  gap: 1cqw;
+  padding: 2cqw 3cqw;
+}
+.chrome i {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: var(--color-control-border);
+}
+.campaign {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-8deg);
+}
+.campaign > * {
+  min-width: 0;
+  width: 47%;
+  aspect-ratio: 0.7;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+  box-shadow: var(--shadow-device);
+}
+.campaign img:nth-child(2) {
+  z-index: 1;
+  margin-inline: -9%;
+  transform: translateY(-3%);
+}
+.campaign img:first-child {
+  transform: rotate(-7deg);
+}
+.campaign .rings {
+  background: repeating-radial-gradient(
+    circle at 0 50%,
+    var(--paper-orange) 0 4cqw,
+    var(--color-text) 4.1cqw 8cqw
+  );
+  transform: rotate(7deg);
+}
+.identity {
+  --outline-size: 0.375rem;
+  width: 85%;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 1rem 1rem var(--paper-dot));
+}
+@media (min-width: 48rem) and (min-height: 38rem) {
+  :global([data-moving]) .canvas {
+    max-width: min(36rem, 64svh);
+  }
+}

@@ -1,0 +1,152 @@
+/* Clean vertical storytelling: sticky left caption fades out/in while normal side cards scroll */
+.section {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+.grid {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.scene {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.scene[data-tone="green"] {
+  --accent: var(--paper-green);
+}
+.scene[data-tone="electric"] {
+  --accent: var(--electric);
+}
+.scene[data-tone="tangerine"] {
+  --accent: #f47722;
+  --accent-text: #c24906;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--accent-text, var(--accent));
+  margin-bottom: 0.9rem;
+}
+
+.kicker i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.section .caption h2 {
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  line-height: 1.07;
+  letter-spacing: -0.042em;
+  max-width: 14ch;
+  color: var(--color-text);
+  opacity: 1;
+  filter: none;
+  animation: none;
+}
+
+.section .caption h2 span {
+  display: block;
+  color: var(--accent);
+}
+
+.desc {
+  margin-block: 1rem 1.25rem;
+  max-width: 38ch;
+  color: var(--color-text-secondary);
+}
+
+.link {
+  color: var(--color-text);
+  text-decoration-color: var(--accent);
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+.cardStep {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+/* Desktop: normal vertical cards scrolling on the right, sticky fading captions on the left */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 5fr 6fr;
+    column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .scene {
+    display: contents;
+  }
+
+  .captionWrap {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 520px;
+    padding-top: 2.5rem;
+    display: grid;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .cardStep {
+    grid-column: 2;
+    grid-row: var(--row);
+    min-height: 82svh;
+    padding-block: clamp(1.5rem, 4vh, 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .caption {
+    max-width: 28rem;
+  }
+}
+
+/* Smooth fade-out / fade-in crossfade driven by <Journey>'s data-current toggle */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  :global([data-moving]) .scene .caption {
+    opacity: 0;
+    transform: translate3d(0, 1.15rem, 0);
+    pointer-events: none;
+    transition:
+      opacity 420ms var(--ease-studio),
+      transform 520ms var(--ease-studio);
+  }
+
+  :global([data-moving]) .scene[data-current] .caption {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+
+  /* Guarantee first caption shows immediately before first scroll calculation */
+  :global([data-moving]:not([data-scene])) .scene:first-child .caption {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+}

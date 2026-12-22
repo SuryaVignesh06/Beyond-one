@@ -112,6 +112,7 @@ interface TextLinkProps {
   className?: string;
   onDark?: boolean;
   withArrow?: boolean;
+  tabIndex?: number;
 }
 
 export function TextLink({
@@ -120,6 +121,7 @@ export function TextLink({
   className = "",
   onDark = false,
   withArrow = true,
+  tabIndex,
 }: TextLinkProps) {
   const colorClasses = onDark
     ? "text-on-dark decoration-on-dark-muted hover:decoration-on-dark"
@@ -142,14 +144,14 @@ export function TextLink({
 
   if (href.startsWith("mailto:") || href.startsWith("http")) {
     return (
-      <a href={href} className={shared}>
+      <a href={href} className={shared} tabIndex={tabIndex}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={shared}>
+    <Link href={href} className={shared} tabIndex={tabIndex}>
       {content}
     </Link>
   );

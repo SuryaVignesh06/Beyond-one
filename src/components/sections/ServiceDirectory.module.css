@@ -1,0 +1,296 @@
+.directory {
+  max-width: var(--container-max);
+  margin: clamp(3rem, 6vw, 5rem) auto var(--chapter-gap);
+}
+.intro {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+}
+.intro h2 {
+  max-width: 25ch;
+}
+.chapters {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.chapters > li {
+  --ink: var(--iris);
+  position: relative;
+}
+.chapters > li:nth-child(2) {
+  --ink: var(--sky);
+}
+.chapters > li:last-child {
+  --ink: var(--berry);
+}
+.chapter {
+  display: grid;
+  align-items: center;
+  position: relative;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  background: var(--paper-rule) top/100% 1px no-repeat;
+}
+.story > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+.story > span:before {
+  content: "";
+  width: 0.625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.story h3 {
+  margin-top: 0.5rem;
+}
+.story h3 + p {
+  max-width: 36ch;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+.directory .story p {
+  margin: 0.75rem 0 0;
+  text-wrap: pretty;
+}
+.directory ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.trail {
+  color: var(--ink);
+  width: 100%;
+  max-width: 8rem;
+  display: none;
+}
+@media (min-width: 60rem) {
+  .chapter {
+    grid-template-columns: 3.7fr 1.4fr 6.9fr;
+    padding: 3rem 0;
+  }
+  .trail {
+    display: block;
+  }
+  .chapters > li:not(:last-child):before {
+    content: "";
+    position: absolute;
+    top: 4rem;
+    bottom: -3rem;
+    left: 0.25rem;
+    border-left: 2px dotted color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+  .story {
+    padding-left: 2rem;
+  }
+  .story > span {
+    margin-left: -2rem;
+    gap: 1.375rem;
+  }
+}
+@media (max-width: 59.99rem) {
+  .story {
+    justify-self: center;
+    text-align: center;
+  }
+}
+@media (36rem < width < 60rem) {
+  .directory ul {
+    background: radial-gradient(circle, var(--ink) 1px, transparent 1.3px) 50%
+      35% / 0.5rem 0.25rem repeat-x;
+  }
+  .directory li li {
+    background: var(--color-canvas);
+    width: fit-content;
+    max-width: 100%;
+    justify-self: center;
+  }
+  .directory a {
+    width: clamp(9rem, 20vw, 11.5rem);
+  }
+}
+@media (max-width: 36rem) {
+  .directory ul {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .directory ul a {
+    display: grid;
+    grid-template-columns: minmax(5rem, 36%) 1fr;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    padding-block: 0.625rem;
+  }
+  .chapter {
+    padding-left: 1.5rem;
+  }
+  .story {
+    justify-self: start;
+    text-align: left;
+  }
+  .story > span {
+    margin-left: -1.5rem;
+    gap: 0.875rem;
+  }
+  .chapter:before {
+    content: "";
+    position: absolute;
+    top: 3.75rem;
+    bottom: 4rem;
+    left: 0.25rem;
+    border-left: 2px dotted color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .directory ul li {
+    position: relative;
+  }
+  .directory ul li:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -1.125rem;
+    width: 0.875rem;
+    border-bottom: 2px dotted var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chapter[data-visible="true"] .trail {
+    animation: trace var(--duration-slow) var(--ease-studio) backwards;
+  }
+  .chapter[data-visible="true"] li .pair {
+    animation: place var(--duration-slow) var(--ease-studio) backwards;
+  }
+  .chapter li:nth-child(2) {
+    --wait: 90ms;
+  }
+  .chapter li:nth-child(3) {
+    --wait: 180ms;
+  }
+  .chapter[data-visible="true"] li .pair {
+    animation-delay: var(--wait, 0ms);
+  }
+}
+@keyframes trace {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes place {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) rotate(-5deg);
+  }
+}
+.directory a {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  align-content: start;
+  gap: 1rem;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.directory a:is(:focus-visible, :hover) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  color: var(--ink);
+}
+.pair {
+  display: grid;
+  width: min(90%, 9rem);
+  aspect-ratio: 1.68;
+  align-items: center;
+  container-type: inline-size;
+}
+.pair > span {
+  grid-area: 1/1;
+  display: grid;
+  place-items: center;
+  width: 59%;
+  aspect-ratio: 1.3;
+  background: var(--paper);
+  border: 0.2rem solid var(--color-on-dark);
+  box-shadow: var(--shadow-elevated);
+  transform: rotate(-12deg);
+  transition: transform var(--duration-slow) var(--ease-studio);
+  overflow: hidden;
+}
+.pair > span:first-child {
+  z-index: 1;
+}
+.pair > span:last-child {
+  justify-self: end;
+  transform: rotate(12deg);
+}
+.pair img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pair [data-art="mark"] {
+  background: var(--apricot);
+  padding: 8%;
+  --outline-size: 1px;
+}
+.pair [data-art="mark"] img {
+  height: auto;
+}
+.pair [data-art="code"] {
+  background: var(--color-text);
+}
+.pair [data-art="search"] {
+  background: color-mix(in srgb, var(--iris) 18%, var(--paper));
+}
+.pair [data-art="palette"] {
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--lime);
+  font-size: 19cqw;
+  line-height: 1;
+  align-items: end;
+}
+.pair b {
+  grid-column: 1/-1;
+  letter-spacing: -0.08em;
+}
+.pair i {
+  width: 100%;
+  height: 12cqw;
+  background: var(--electric);
+}
+.pair i + i {
+  background: var(--apricot);
+}
+.pair i:last-child {
+  background: var(--paper-green);
+}
+.pair [data-art="feed"] {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+}
+.pair [data-art="play"]:after {
+  content: "";
+  position: absolute;
+  background: var(--paper);
+  width: 24%;
+  aspect-ratio: 1;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directory a:is(:hover, :focus-visible, :active) .pair > span:first-child {
+    transform: translate(-10%, -8%) rotate(-19deg) scale(1.12);
+  }
+  .directory a:is(:hover, :focus-visible, :active) .pair > span:last-child {
+    transform: translate(10%, -8%) rotate(19deg) scale(1.12);
+  }
+}

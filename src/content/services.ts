@@ -222,3 +222,91 @@ export function getServiceById(id: ServiceId): ServiceItem {
   }
   return found;
 }
+
+export const serviceChapters = [
+  {
+    service: "branding",
+    headline: "Give them a way to recognise you.",
+    copy: "Start with what makes your business different. We turn that idea into a look people can spot on a shelf or in a feed.",
+  },
+  {
+    service: "websites",
+    headline: "Give them a place to explore.",
+    copy: "When someone looks you up, your site should answer their first questions and make the next step obvious.",
+  },
+  {
+    service: "digital-marketing",
+    headline: "Give them a reason to reach out.",
+    copy: "A short film can show how a product works. A well-timed post can bring someone back to ask about it.",
+  },
+] as const;
+
+export const servicePrints = [
+  {
+    service: "branding",
+    label: "Brand strategy",
+    index: 0,
+    artwork: "wall-1",
+    detail: "reel-3",
+  },
+  {
+    service: "branding",
+    label: "Logo design",
+    index: 1,
+    artwork: "branding",
+    detail: "mark",
+  },
+  {
+    service: "branding",
+    label: "Visual identity",
+    index: 2,
+    artwork: "reel-8",
+    detail: "palette",
+  },
+  {
+    service: "websites",
+    label: "UI & UX design",
+    index: 1,
+    artwork: "websites",
+    detail: "site",
+  },
+  {
+    service: "websites",
+    label: "Web development",
+    index: 2,
+    artwork: "reel-5",
+    detail: "code",
+  },
+  {
+    service: "websites",
+    label: "Search optimisation",
+    index: 3,
+    artwork: "wall-7",
+    detail: "search",
+  },
+  {
+    service: "digital-marketing",
+    label: "Campaign creative",
+    index: 1,
+    artwork: "wall-4",
+    detail: "digital-marketing",
+  },
+  {
+    service: "digital-marketing",
+    label: "Social media",
+    index: 2,
+    artwork: "reel-2",
+    detail: "feed",
+  },
+  {
+    service: "digital-marketing",
+    label: "Video content",
+    index: 3,
+    artwork: "coral",
+    detail: "play",
+  },
+] as const;
+
+export function deliverableId(title: string) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}

@@ -28,8 +28,8 @@ export default function RootLayout({
   const orgJsonLd = buildOrganizationJsonLd();
 
   return (
-    <html lang="en" className={sans.variable}>
-      <body className="flex min-h-screen flex-col bg-canvas text-ink">
+    <html lang="en" data-scroll-behavior="smooth" className={sans.variable}>
+      <body id="top" className="flex min-h-screen flex-col bg-canvas text-ink">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

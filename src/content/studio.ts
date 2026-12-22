@@ -21,30 +21,23 @@ export const studioPrinciples: PrincipleItem[] = [
 export const processSteps: ProcessStep[] = [
   {
     number: "01",
-    title: "Discover",
+    title: "Tell us what’s changing",
     description:
-      "Learn your business, audience, existing assets and goals so everyone shares the same starting point.",
-    output: "Agreed discovery summary",
+      "Share your idea, who you want to reach and what you’d like them to do. We’ll turn that conversation into a brief.",
+    output: "A creative brief",
   },
   {
     number: "02",
-    title: "Define",
+    title: "Shape the plan together",
     description:
-      "Align scope, creative direction, schedule and deliverables before production begins.",
-    output: "Approved project brief",
+      "We map out the work, costs and review dates. You can adjust the scope before you sign off.",
+    output: "An agreed project plan",
   },
   {
     number: "03",
-    title: "Create",
+    title: "Refine the work and launch",
     description:
-      "Develop your identity, site or campaign in clear stages, sharing iterations and applying feedback.",
-    output: "Review-ready work",
-  },
-  {
-    number: "04",
-    title: "Deliver",
-    description:
-      "Finalize, hand over or launch, and confirm practical next steps for your team.",
-    output: "Organized final assets & handover",
+      "Review designs as they take shape. Once you’re happy, we launch together and walk your team through the final files.",
+    output: "Launch assets and handover",
   },
 ];

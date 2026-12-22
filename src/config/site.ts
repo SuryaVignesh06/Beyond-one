@@ -6,7 +6,9 @@ export const site = {
   email: "suryavignesh723rk@gmail.com",
   description:
     "Beyond One is a creative studio for brands ready to move forward. We create identities, websites and digital campaigns that work together.",
-  url: process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, "") : undefined,
+  url: process.env.SITE_URL
+    ? process.env.SITE_URL.replace(/\/$/, "")
+    : undefined,
   socials: [] as { label: string; href: string }[],
 } as const;
 
@@ -22,6 +24,8 @@ export function getPrimaryNav(): NavItem[] {
   }
   items.push(
     { label: "About", href: "/about" },
+    { label: "Process", href: "/#process" },
+    { label: "FAQs", href: "/#faq" },
     { label: "Contact", href: "/contact" },
   );
   return items;

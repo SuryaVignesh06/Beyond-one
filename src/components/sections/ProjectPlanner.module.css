@@ -1,0 +1,87 @@
+.planner {
+  margin: 1.5rem auto 0;
+}
+.alignLeft {
+  margin: 1.75rem 0 0;
+}
+.alignLeft label {
+  text-align: left;
+  color: rgb(209 222 214 / 0.88);
+}
+.alignLeft div {
+  justify-content: flex-start;
+}
+.planner label {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: rgb(209 222 214 / 0.88);
+}
+.light label {
+  color: var(--color-text-secondary);
+}
+.planner div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+.planner span {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.planner span svg {
+  position: absolute;
+  right: 1.15rem;
+  pointer-events: none;
+  color: #cfd6d0;
+}
+.light span svg {
+  color: var(--color-text-secondary);
+}
+.planner select,
+.planner button {
+  min-height: 3rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.planner select {
+  appearance: none;
+  background: rgb(255 255 255 / 0.06);
+  color: #f5f7f5;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  padding: 0.55rem 3.1rem 0.55rem 1.35rem;
+  width: 100%;
+  transition:
+    border-color var(--duration-fast) var(--ease-studio),
+    box-shadow var(--duration-fast) var(--ease-studio);
+}
+.light select {
+  background: var(--paper);
+  color: var(--color-text);
+  border: 1px solid var(--color-control-border);
+  box-shadow: var(--shadow-subtle);
+}
+.planner select:hover,
+.planner select:focus-visible {
+  border-color: var(--paper-green);
+}
+.planner option {
+  color: var(--color-text);
+  background: var(--paper);
+}
+.planner button svg {
+  transition: transform var(--duration-base) var(--ease-studio);
+}
+.planner button:is(:hover, :focus-visible) svg {
+  transform: rotate(45deg);
+}
+@media (max-width: 34rem) {
+  .planner span,
+  .planner button {
+    width: min(100%, 16rem);
+  }
+}

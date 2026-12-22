@@ -1,59 +1,160 @@
+"use client";
+
+import { useState } from "react";
+import { Check, CalendarDays, FolderOpen, MessageCircle } from "lucide-react";
 import { processSteps } from "@/content/studio";
-import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
-import { Heading, SectionIntro } from "@/components/ui/Heading";
-import { Button } from "@/components/ui/Button";
+import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
+import { TextLink } from "@/components/ui/Button";
+import Image from "@/components/ui/SiteImage";
+import styles from "./ProcessStepsSection.module.css";
+
+function StudioScene({ index }: { index: number }) {
+  return (
+    <div className={styles.scene} data-phase={index} aria-hidden>
+      {index === 0 ? (
+        <>
+          <div className={styles.chat}>
+            <span>We’re launching a new product.</span>
+            <span>Who’s it for?</span>
+            <span>People who love the outdoors.</span>
+          </div>
+          <div className={styles.sheet}>
+            <b>
+              <CalendarDays />
+              Discovery call
+            </b>
+            <span>
+              <Check />
+              Audience and goals
+            </span>
+            <span>
+              <Check />
+              Launch date
+            </span>
+          </div>
+        </>
+      ) : index === 1 ? (
+        <>
+          <div className={styles.sheet}>
+            <b>
+              Project plan{" "}
+              <i>
+                <em />
+                <em />
+                <em />
+              </i>
+            </b>
+            {[
+              "Creative direction",
+              "Scope and costs",
+              "Review dates",
+              "Your sign-off",
+            ].map((task) => (
+              <span key={task}>
+                <Check />
+                {task}
+              </span>
+            ))}
+          </div>
+          <div className={styles.chart}>
+            <b>Roadmap</b>
+            {["Design", "Build", "Launch"].map((label) => (
+              <span key={label}>
+                {label}
+                <i />
+              </span>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className={styles.campaign}>
+            <Image
+              alt=""
+              src="/editorial/digital-marketing.webp"
+              width={1020}
+              height={508}
+              sizes="(max-width:767px) 86vw, 400px"
+            />
+            <div>
+              <strong>Aa</strong>
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+          <div className={styles.sheet}>
+            <b>
+              <FolderOpen />
+              Launch files
+            </b>
+            <span>
+              <Check />
+              Brand guidelines
+            </span>
+            <span>
+              <Check />
+              Campaign artwork
+            </span>
+          </div>
+        </>
+      )}
+      <div className={styles.outcome}>
+        {index === 0 ? <MessageCircle /> : <Check />}
+        {processSteps[index].output}
+      </div>
+    </div>
+  );
+}
 
 export function ProcessStepsSection() {
+  const [index, setIndex] = useState(0);
   return (
-    <Section id="process" surface="surface" ariaLabelledBy="process-heading" className="scroll-mt-8">
-      <Container>
-        <div className="space-y-12 md:space-y-14">
-          <Reveal>
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <SectionIntro
-                id="process-heading"
-                title="From conversation to launch."
-                lead="Four clear stages, each ending with something tangible to review and approve."
-              />
-              <div className="shrink-0">
-                <Button href="/contact" variant="secondary">
-                  Tell us about your project
-                </Button>
-              </div>
-            </div>
-          </Reveal>
-
-          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {processSteps.map((step, idx) => (
-              <li key={step.number} className="h-full">
-                <Reveal
-                  delay={idx * 85}
-                  className="flex h-full flex-col rounded-[var(--radius-card)] border border-border bg-surface/60 p-6 transition-all duration-[280ms] ease-[var(--ease-studio)] hover:-translate-y-0.5 hover:border-brand/40 hover:bg-canvas hover:shadow-subtle"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-[0.875rem] font-semibold tracking-wide text-accent-ink">
-                      {step.number}
-                    </span>
-                    <span aria-hidden="true" className="h-px flex-1 bg-border" />
-                  </div>
-                  <Heading as="h3" variant="card" className="mt-4 text-ink">
-                    {step.title}
-                  </Heading>
-                  <p className="type-body mt-3 text-ink-secondary">
-                    {step.description}
-                  </p>
-                  <p className="mt-auto pt-5 text-[0.875rem] text-muted">
-                    <span className="font-semibold text-ink">Output:</span>{" "}
-                    {step.output}
-                  </p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+    <section
+      className={"studio-rails " + styles.process}
+      id="process"
+      aria-labelledby="process-heading"
+    >
+      <div className="studio-intro">
+        <Heading id="process-heading">
+          How to get started with Beyond One
+        </Heading>
+        <p className="type-lead">
+          You can start with a rough idea. Here’s how we turn it into a plan and
+          bring it to life.
+        </p>
+      </div>
+      <Reveal className={styles.flow}>
+        <div className={styles.preview}>
+          <StudioScene key={index} index={index} />
         </div>
-      </Container>
-    </Section>
+        <ol>
+          {processSteps.map((step, i) => (
+            <li key={step.number}>
+              <button
+                type="button"
+                aria-pressed={index === i}
+                aria-describedby={"process-detail-" + i}
+                aria-controls={"process-detail-" + i}
+                onPointerMove={(event) => {
+                  if (event.pointerType === "mouse" && index !== i) setIndex(i);
+                }}
+                onFocus={() => setIndex(i)}
+                onClick={() => setIndex(i)}
+              >
+                <span className="type-card">Step {i + 1}</span>
+              </button>
+              <div className={styles.detail} id={"process-detail-" + i}>
+                <strong>{step.title}</strong>
+                <span>{step.description}</span>
+                <span className="sr-only">You receive {step.output}.</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+      <TextLink href="#planning">Plan your project</TextLink>
+    </section>
   );
 }

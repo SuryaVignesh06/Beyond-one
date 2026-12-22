@@ -27,11 +27,25 @@
     var(--paper-guide) 0 0.375rem,
     transparent 0.375rem 0.75rem
   );
+  --berry: #b41d66;
+  --tangerine: #bf420d;
+  --brand-spectrum: linear-gradient(
+    105deg,
+    var(--electric),
+    var(--iris) 35%,
+    var(--berry) 70%,
+    var(--tangerine)
+  );
+  --iris: #7048d8;
+  --sky: #225ab7;
+  --apricot: #ffad75;
+  --honey: #966318;
+  --charcoal: #222;
   --rust: #991e15;
   --mint: #31745e;
 
-  --chapter-gap: clamp(4rem, 10vw, 9rem);
-  --gutter: clamp(1rem, 6vw, 6rem);
+  --chapter-gap: clamp(3.25rem, 6.5vw, 5.75rem);
+  --gutter: clamp(1rem, 5vw, 5rem);
   --color-canvas: #f7f7f7;
   --color-surface: #efefef;
   --color-text: #191919;
@@ -61,11 +75,23 @@
   --shadow-subtle: 0 2px 8px rgb(6 51 41 / 0.05);
   --shadow-elevated: 0 12px 32px rgb(6 51 41 / 0.1);
 
+  --glass-surface: rgb(255 255 255 / 0.8);
+  --glass-edge: rgb(255 255 255 / 0.93);
+  --glass-dark: rgb(255 255 255 / 0.12);
+  --glass-dark-edge: rgb(255 255 255 / 0.22);
+  --shadow-glass:
+    0 2px 5px rgb(6 51 41 / 0.08), 0 10px 30px rgb(6 51 41 / 0.08);
+  --shadow-device: 0 2rem 3rem -1rem rgb(6 51 41 / 0.25);
+  --device-rim: #545753;
+  --device-highlight: #b7bbb5;
+
   /* Motion */
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
   --duration-base: 280ms;
   --duration-slow: 420ms;
+
+  --type-display: clamp(2rem, 5cqw, 4rem);
 
   /* Layout */
   --container-max: 78rem; /* 1248px */
@@ -108,7 +134,7 @@ html {
   background-color: var(--color-canvas);
   color: var(--color-text);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -159,17 +185,17 @@ body {
 /* Fluid editorial typography helpers */
 .type-hero {
   font-size: clamp(2.5rem, 5.2vw, 5.125rem);
-  font-weight: 550;
-  line-height: 1.03;
-  letter-spacing: -0.065em;
+  font-weight: 710;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
   text-wrap: balance;
 }
 
 .type-section {
   font-size: clamp(1.875rem, 3.6vw, 3.25rem);
-  font-weight: 550;
-  line-height: 1.09;
-  letter-spacing: -0.055em;
+  font-weight: 665;
+  line-height: 1.1;
+  letter-spacing: -0.042em;
   text-wrap: balance;
 }
 
@@ -188,7 +214,8 @@ body {
 }
 
 .type-lead {
-  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  letter-spacing: -0.012em;
   font-weight: 400;
   line-height: 1.55;
 }
@@ -212,14 +239,6 @@ body {
 
 .faq-item summary::-webkit-details-marker {
   display: none;
-}
-
-.faq-item[open] .faq-icon {
-  transform: rotate(45deg);
-}
-
-.faq-icon {
-  transition: transform var(--duration-base) var(--ease-studio);
 }
 
 /* Subtle initial fade-up reveal (content remains visible without JS) */
@@ -411,10 +430,10 @@ body {
 /* GPU-only scroll-triggered reveal utilities (release compositor layer once visible) */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 1rem, 0);
   transition:
-    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--duration-slow) var(--ease-studio),
+    transform var(--duration-slow) var(--ease-studio);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -430,6 +449,7 @@ body {
   transform: translate3d(18px, 0, 0);
 }
 
+.reveal:focus-within,
 .reveal[data-visible="true"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
@@ -510,4 +530,91 @@ a[href^="mailto:"] {
   z-index: -1;
   background: var(--paper-grid);
   mask-image: radial-gradient(ellipse 60% 90% at 80% 0%, black, transparent);
+}
+
+.studio-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.studio-kicker::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  aspect-ratio: 1;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* Shared page entrances and scroll rhythm. Never animate the form container or sticky tracks. */
+@media (prefers-reduced-motion: no-preference) {
+  .paper-hero :is(.studio-kicker, h1, .type-lead, [data-visual]),
+  main details[open] > :not(summary) {
+    animation: studio-fade-up var(--duration-slow) var(--ease-studio) backwards;
+  }
+  .paper-hero h1 {
+    animation-delay: 60ms;
+  }
+  .paper-hero .type-lead,
+  .paper-hero [data-visual] {
+    animation-delay: 120ms;
+  }
+  main details[open] > :not(summary) {
+    animation-duration: var(--duration-base);
+  }
+
+  main :is(a, button).rounded-full:not(:disabled) {
+    transition:
+      color var(--duration-fast),
+      background-color var(--duration-fast),
+      translate var(--duration-fast) var(--ease-studio);
+  }
+  main :is(a, button).rounded-full:not(:disabled):is(:hover, :focus-visible) {
+    translate: 0 -0.125rem;
+  }
+  main :is(a, button).rounded-full:not(:disabled):active {
+    translate: 0 0;
+  }
+  @supports (animation-timeline: view()) {
+    main > section :is(h2, li):not(.reveal *),
+    .editorial :is(details, .studio-kicker):not(:focus-within) {
+      animation: studio-fade-up linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+
+/* Outline the supplied transparent lettering at its displayed size. */
+.studio-mark {
+  --edge: var(--outline-size, 0.125rem);
+  --other: calc(-1 * var(--edge));
+  filter: drop-shadow(var(--edge) 0 var(--paper-crease))
+    drop-shadow(var(--other) 0 var(--paper-crease))
+    drop-shadow(0 var(--edge) var(--paper-crease))
+    drop-shadow(0 var(--other) var(--paper-crease));
+}
+.studio-rails {
+  background:
+    var(--paper-rail) left / 1px 100% no-repeat,
+    var(--paper-rail) right / 1px 100% no-repeat;
+  margin-inline: auto;
+  max-width: 68rem;
+}
+.studio-intro {
+  text-align: center;
+  padding: 0 1rem clamp(2rem, 4vw, 4rem);
+  background: var(--paper-rule) bottom / 100% 1px no-repeat;
+}
+.studio-intro h2 {
+  font-size: clamp(1.875rem, 3.2vw, 2.625rem);
+}
+.studio-intro h2 + p.type-lead {
+  max-width: 58ch;
+  margin: 0.75rem auto 0;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.45;
 }

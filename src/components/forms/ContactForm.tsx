@@ -22,7 +22,11 @@ type SubmitState =
   | { status: "idle" }
   | { status: "submitting" }
   | { status: "success" }
-  | { status: "error"; message: string; code?: "validation" | "unconfigured" | "rate_limited" | "server" };
+  | {
+      status: "error";
+      message: string;
+      code?: "validation" | "unconfigured" | "rate_limited" | "server";
+    };
 
 interface FormValues {
   fullName: string;
@@ -37,8 +41,13 @@ interface FormValues {
   websiteConfirm: string;
 }
 
-const inputBaseClass =
-  "w-full min-h-[46px] rounded-control border bg-canvas px-3.5 py-2.5 text-[1rem] text-ink placeholder:text-muted/80 transition-colors duration-[180ms] ease-[var(--ease-studio)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60";
+const pillInputBase =
+  "w-full min-h-[44px] rounded-full border bg-[#f1f1f2] px-4 py-2 text-[0.9rem] text-ink placeholder:text-muted/75 transition-all duration-[180ms] ease-[var(--ease-studio)] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60";
+
+const textareaBase =
+  "w-full min-h-[112px] resize-y rounded-[1.25rem] border bg-[#f1f1f2] px-4 py-3 text-[0.9rem] text-ink placeholder:text-muted/75 transition-all duration-[180ms] ease-[var(--ease-studio)] focus:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60";
+
+const labelClass = "sr-only";
 
 export function ContactForm({
   initialService,
@@ -59,10 +68,15 @@ export function ContactForm({
   });
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
+  const [submitState, setSubmitState] = useState<SubmitState>({
+    status: "idle",
+  });
   const formRef = useRef<HTMLFormElement>(null);
 
-  function updateField<K extends keyof FormValues>(key: K, value: FormValues[K]) {
+  function updateField<K extends keyof FormValues>(
+    key: K,
+    value: FormValues[K],
+  ) {
     setValues((prev) => ({ ...prev, [key]: value }));
     if (fieldErrors[key]) {
       setFieldErrors((prev) => {
@@ -87,15 +101,19 @@ export function ContactForm({
     ];
     const firstKey = order.find((key) => errors[key]);
     if (!firstKey || !formRef.current) return;
-    const el = formRef.current.querySelector<HTMLElement>(`[name="${firstKey}"]`);
+    const el = formRef.current.querySelector<HTMLElement>(
+      `[name="${firstKey}"]`,
+    );
     el?.focus();
   }
 
   function buildMailtoHref(): string {
     const serviceLabel =
-      SERVICE_INTEREST_OPTIONS.find((item) => item.value === values.service)?.label ??
-      "Project enquiry";
-    const subject = encodeURIComponent(`${serviceLabel} enquiry — ${values.fullName || "Beyond One"}`);
+      SERVICE_INTEREST_OPTIONS.find((item) => item.value === values.service)
+        ?.label ?? "Project enquiry";
+    const subject = encodeURIComponent(
+      `${serviceLabel} enquiry — ${values.fullName || "Beyond One"}`,
+    );
     const bodyLines = [
       values.fullName ? `Name: ${values.fullName}` : "",
       values.company ? `Company: ${values.company}` : "",
@@ -213,7 +231,7 @@ export function ContactForm({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-[var(--radius-card)] border border-brand/30 bg-surface p-8 md:p-10"
+        className="rounded-[1.75rem] border border-border bg-white p-8 shadow-subtle md:p-10"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
@@ -227,7 +245,7 @@ export function ContactForm({
               directly at{" "}
               <a
                 href={`mailto:${fallbackEmail}`}
-                className="font-semibold text-ink underline decoration-control-border underline-offset-4 hover:text-brand"
+                className="font-semibold text-ink underline decoration-control-border underline-offset-4 hover:text-[var(--paper-green)]"
               >
                 {fallbackEmail}
               </a>
@@ -250,52 +268,32 @@ export function ContactForm({
 
   const isSubmitting = submitState.status === "submitting";
   const borderFor = (field: string) =>
-    fieldErrors[field] ? "border-error" : "border-control-border hover:border-ink";
+    fieldErrors[field]
+      ? "border-error"
+      : "border-ink/8 hover:border-ink/20 focus:border-ink/35";
 
   return (
-    <div className="space-y-6">
-      {!emailConfigured ? (
-        <div
-          role="note"
-          className="flex items-start gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-5"
-        >
-          <Mail aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
-          <div className="space-y-1.5 text-[0.9375rem] text-ink-secondary">
-            <p className="font-semibold text-ink">
-              Direct email is currently the fastest way to reach us.
-            </p>
-            <p>
-              Draft your message below and send it from
-              your email app, or write directly to{" "}
-              <a
-                href={`mailto:${fallbackEmail}`}
-                className="font-semibold text-ink underline decoration-control-border underline-offset-4 hover:text-brand"
-              >
-                {fallbackEmail}
-              </a>
-              .
-            </p>
-          </div>
-        </div>
-      ) : null}
-
+    <div className="space-y-4">
       <form
         ref={formRef}
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-6 rounded-[var(--radius-card)] border border-border bg-canvas p-6 md:p-8"
+        className="space-y-2.5"
       >
-        {/* Accessible status / error summary */}
         {submitState.status === "error" ? (
           <div
             role="alert"
             aria-live="assertive"
-            className="flex items-start gap-3 rounded-control border border-error/40 bg-error/5 p-4 text-[0.9375rem] text-error"
+            className="flex items-start gap-3 rounded-[1.25rem] border border-error/40 bg-error/5 p-4 text-[0.9375rem] text-error"
           >
-            <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+            <AlertCircle
+              aria-hidden="true"
+              className="mt-0.5 h-5 w-5 shrink-0"
+            />
             <div className="space-y-2">
               <p className="font-medium">{submitState.message}</p>
-              {submitState.code === "unconfigured" || submitState.code === "server" ? (
+              {submitState.code === "unconfigured" ||
+              submitState.code === "server" ? (
                 <a
                   href={buildMailtoHref()}
                   className="inline-flex items-center gap-1.5 font-semibold underline underline-offset-4"
@@ -307,7 +305,7 @@ export function ContactForm({
           </div>
         ) : null}
 
-        {/* Honeypot field — hidden from real users and assistive tech */}
+        {/* Honeypot field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="websiteConfirm">Leave this field empty</label>
           <input
@@ -321,60 +319,116 @@ export function ContactForm({
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <label htmlFor="fullName" className={labelClass}>
+            Name <span className="text-error" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="fullName"
+            name="fullName"
+            type="text"
+            required
+            placeholder="Name"
+            autoComplete="name"
+            disabled={isSubmitting}
+            value={values.fullName}
+            onChange={(e) => updateField("fullName", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.fullName)}
+            aria-describedby={
+              fieldErrors.fullName ? "fullName-error" : undefined
+            }
+            className={`${pillInputBase} ${borderFor("fullName")}`}
+          />
+          {fieldErrors.fullName ? (
+            <p id="fullName-error" className="pl-2 text-[0.875rem] text-error">
+              {fieldErrors.fullName}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="email" className={labelClass}>
+            Email <span className="text-error" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            placeholder="Email"
+            autoComplete="email"
+            disabled={isSubmitting}
+            value={values.email}
+            onChange={(e) => updateField("email", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? "email-error" : undefined}
+            className={`${pillInputBase} ${borderFor("email")}`}
+          />
+          {fieldErrors.email ? (
+            <p id="email-error" className="pl-2 text-[0.875rem] text-error">
+              {fieldErrors.email}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <label htmlFor="fullName" className="block text-[0.9375rem] font-semibold text-ink">
-              Full name <span className="text-error" aria-hidden="true">*</span>
+            <label htmlFor="company" className={labelClass}>
+              Company name
             </label>
             <input
-              id="fullName"
-              name="fullName"
+              id="company"
+              name="company"
               type="text"
-              required
-              autoComplete="name"
+              placeholder="Company name"
+              autoComplete="organization"
               disabled={isSubmitting}
-              value={values.fullName}
-              onChange={(e) => updateField("fullName", e.target.value)}
-              aria-invalid={Boolean(fieldErrors.fullName)}
-              aria-describedby={fieldErrors.fullName ? "fullName-error" : undefined}
-              className={`${inputBaseClass} ${borderFor("fullName")}`}
+              value={values.company}
+              onChange={(e) => updateField("company", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.company)}
+              aria-describedby={
+                fieldErrors.company ? "company-error" : undefined
+              }
+              className={`${pillInputBase} ${borderFor("company")}`}
             />
-            {fieldErrors.fullName ? (
-              <p id="fullName-error" className="text-[0.875rem] text-error">
-                {fieldErrors.fullName}
+            {fieldErrors.company ? (
+              <p id="company-error" className="pl-2 text-[0.875rem] text-error">
+                {fieldErrors.company}
               </p>
             ) : null}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="email" className="block text-[0.9375rem] font-semibold text-ink">
-              Work email <span className="text-error" aria-hidden="true">*</span>
+            <label htmlFor="website" className={labelClass}>
+              Website
             </label>
             <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
+              id="website"
+              name="website"
+              type="url"
+              placeholder="Website (https://)"
               disabled={isSubmitting}
-              value={values.email}
-              onChange={(e) => updateField("email", e.target.value)}
-              aria-invalid={Boolean(fieldErrors.email)}
-              aria-describedby={fieldErrors.email ? "email-error" : undefined}
-              className={`${inputBaseClass} ${borderFor("email")}`}
+              value={values.website}
+              onChange={(e) => updateField("website", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.website)}
+              aria-describedby={
+                fieldErrors.website ? "website-error" : undefined
+              }
+              className={`${pillInputBase} ${borderFor("website")}`}
             />
-            {fieldErrors.email ? (
-              <p id="email-error" className="text-[0.875rem] text-error">
-                {fieldErrors.email}
+            {fieldErrors.website ? (
+              <p id="website-error" className="pl-2 text-[0.875rem] text-error">
+                {fieldErrors.website}
               </p>
             ) : null}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <label htmlFor="service" className="block text-[0.9375rem] font-semibold text-ink">
-              Service interest <span className="text-error" aria-hidden="true">*</span>
+            <label htmlFor="service" className={labelClass}>
+              Service interest{" "}
+              <span className="text-error" aria-hidden="true">*</span>
             </label>
             <select
               id="service"
@@ -382,10 +436,14 @@ export function ContactForm({
               required
               disabled={isSubmitting}
               value={values.service}
-              onChange={(e) => updateField("service", e.target.value as ServiceInterest)}
+              onChange={(e) =>
+                updateField("service", e.target.value as ServiceInterest)
+              }
               aria-invalid={Boolean(fieldErrors.service)}
-              aria-describedby={fieldErrors.service ? "service-error" : undefined}
-              className={`${inputBaseClass} ${borderFor("service")}`}
+              aria-describedby={
+                fieldErrors.service ? "service-error" : undefined
+              }
+              className={`${pillInputBase} ${borderFor("service")}`}
             >
               {SERVICE_INTEREST_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -394,63 +452,15 @@ export function ContactForm({
               ))}
             </select>
             {fieldErrors.service ? (
-              <p id="service-error" className="text-[0.875rem] text-error">
+              <p id="service-error" className="pl-2 text-[0.875rem] text-error">
                 {fieldErrors.service}
               </p>
             ) : null}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="company" className="block text-[0.9375rem] font-semibold text-ink">
-              Company <span className="font-normal text-muted">(optional)</span>
-            </label>
-            <input
-              id="company"
-              name="company"
-              type="text"
-              autoComplete="organization"
-              disabled={isSubmitting}
-              value={values.company}
-              onChange={(e) => updateField("company", e.target.value)}
-              aria-invalid={Boolean(fieldErrors.company)}
-              aria-describedby={fieldErrors.company ? "company-error" : undefined}
-              className={`${inputBaseClass} ${borderFor("company")}`}
-            />
-            {fieldErrors.company ? (
-              <p id="company-error" className="text-[0.875rem] text-error">
-                {fieldErrors.company}
-              </p>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <label htmlFor="website" className="block text-[0.9375rem] font-semibold text-ink">
-              Website <span className="font-normal text-muted">(optional)</span>
-            </label>
-            <input
-              id="website"
-              name="website"
-              type="url"
-              placeholder="https://"
-              disabled={isSubmitting}
-              value={values.website}
-              onChange={(e) => updateField("website", e.target.value)}
-              aria-invalid={Boolean(fieldErrors.website)}
-              aria-describedby={fieldErrors.website ? "website-error" : undefined}
-              className={`${inputBaseClass} ${borderFor("website")}`}
-            />
-            {fieldErrors.website ? (
-              <p id="website-error" className="text-[0.875rem] text-error">
-                {fieldErrors.website}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="budget" className="block text-[0.9375rem] font-semibold text-ink">
-              Budget range <span className="font-normal text-muted">(optional)</span>
+            <label htmlFor="budget" className={labelClass}>
+              Budget range
             </label>
             <select
               id="budget"
@@ -458,7 +468,7 @@ export function ContactForm({
               disabled={isSubmitting}
               value={values.budget}
               onChange={(e) => updateField("budget", e.target.value)}
-              className={`${inputBaseClass} border-control-border hover:border-ink`}
+              className={`${pillInputBase} border-transparent hover:border-border focus:border-control-border`}
             >
               {BUDGET_OPTIONS.map((option) => (
                 <option key={option.value || "discuss"} value={option.value}>
@@ -470,31 +480,34 @@ export function ContactForm({
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="timeline" className="block text-[0.9375rem] font-semibold text-ink">
-            Target timeline <span className="font-normal text-muted">(optional)</span>
+          <label htmlFor="timeline" className={labelClass}>
+            Target timeline
           </label>
           <input
             id="timeline"
             name="timeline"
             type="text"
-            placeholder="e.g. Launching in Q2, or exploring options"
+            placeholder="Target timeline (optional)"
             disabled={isSubmitting}
             value={values.timeline}
             onChange={(e) => updateField("timeline", e.target.value)}
             aria-invalid={Boolean(fieldErrors.timeline)}
-            aria-describedby={fieldErrors.timeline ? "timeline-error" : undefined}
-            className={`${inputBaseClass} ${borderFor("timeline")}`}
+            aria-describedby={
+              fieldErrors.timeline ? "timeline-error" : undefined
+            }
+            className={`${pillInputBase} ${borderFor("timeline")}`}
           />
           {fieldErrors.timeline ? (
-            <p id="timeline-error" className="text-[0.875rem] text-error">
+            <p id="timeline-error" className="pl-2 text-[0.875rem] text-error">
               {fieldErrors.timeline}
             </p>
           ) : null}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="message" className="block text-[0.9375rem] font-semibold text-ink">
-            Project description <span className="text-error" aria-hidden="true">*</span>
+          <label htmlFor="message" className={labelClass}>
+            What can we help you with?{" "}
+            <span className="text-error" aria-hidden="true">*</span>
           </label>
           <textarea
             id="message"
@@ -502,22 +515,24 @@ export function ContactForm({
             required
             rows={5}
             disabled={isSubmitting}
-            placeholder="Share your goals, what you need help with, and any relevant context."
+            placeholder="What can we help you with?"
             value={values.message}
             onChange={(e) => updateField("message", e.target.value)}
             aria-invalid={Boolean(fieldErrors.message)}
-            aria-describedby={fieldErrors.message ? "message-error" : undefined}
-            className={`${inputBaseClass} min-h-[132px] resize-y ${borderFor("message")}`}
+            aria-describedby={
+              fieldErrors.message ? "message-error" : undefined
+            }
+            className={`${textareaBase} ${borderFor("message")}`}
           />
           {fieldErrors.message ? (
-            <p id="message-error" className="text-[0.875rem] text-error">
+            <p id="message-error" className="pl-2 text-[0.875rem] text-error">
               {fieldErrors.message}
             </p>
           ) : null}
         </div>
 
-        <div className="space-y-1.5">
-          <label className="flex cursor-pointer items-start gap-3 text-[0.9375rem] leading-snug text-ink-secondary">
+        <div className="space-y-1.5 pt-1">
+          <label className="flex cursor-pointer items-start gap-3 pl-1 text-[0.875rem] leading-snug text-ink-secondary">
             <input
               type="checkbox"
               name="privacyConsent"
@@ -528,14 +543,14 @@ export function ContactForm({
               aria-describedby={
                 fieldErrors.privacyConsent ? "privacyConsent-error" : undefined
               }
-              className="mt-1 h-4 w-4 shrink-0 rounded accent-brand"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[var(--paper-green)]"
             />
             <span>
               I agree that Beyond One may use these details to respond to my
               enquiry, as described in the{" "}
               <Link
                 href="/privacy"
-                className="font-semibold text-ink underline decoration-control-border underline-offset-4 hover:text-brand"
+                className="font-semibold text-ink underline decoration-control-border underline-offset-4 hover:text-[var(--paper-green)]"
               >
                 Privacy Notice
               </Link>
@@ -543,28 +558,46 @@ export function ContactForm({
             </span>
           </label>
           {fieldErrors.privacyConsent ? (
-            <p id="privacyConsent-error" className="text-[0.875rem] text-error">
+            <p
+              id="privacyConsent-error"
+              className="pl-2 text-[0.875rem] text-error"
+            >
               {fieldErrors.privacyConsent}
             </p>
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 pt-2">
+        <div className="space-y-3 pt-2">
           {emailConfigured ? (
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Sending…" : "Send enquiry"}
-            </Button>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-ink px-7 text-[0.9375rem] font-semibold text-white transition-all duration-[180ms] ease-[var(--ease-studio)] hover:-translate-y-px hover:bg-[var(--paper-green)] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isSubmitting ? "Sending…" : "Send Message"}
+            </button>
           ) : (
-            <Button href={buildMailtoHref()} external>
-              Draft enquiry in email app
-            </Button>
+            <a
+              href={buildMailtoHref()}
+              className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-ink px-7 text-[0.9375rem] font-semibold text-white transition-all duration-[180ms] ease-[var(--ease-studio)] hover:-translate-y-px hover:bg-[var(--paper-green)]"
+            >
+              Draft Message in Email App
+            </a>
           )}
-          <span className="type-meta text-muted">
-            Fields marked <span className="text-error">*</span> are required.
-          </span>
+          <p className="type-meta flex items-center justify-center gap-1.5 text-center text-muted">
+            {!emailConfigured ? (
+              <>
+                <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Opens your email app with your brief ready to send.</span>
+              </>
+            ) : (
+              <span>
+                Fields marked <span className="text-error">*</span> are required.
+              </span>
+            )}
+          </p>
         </div>
       </form>
     </div>
   );
 }
-

@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import Image from "@/components/ui/SiteImage";
-
-import { processSteps } from "@/content/studio";
-
-import { Button } from "@/components/ui/Button";
-import { services } from "@/content/services";
-
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 export function Journey({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = root.current!;
-    const start = el.querySelector<HTMLElement>("[data-start]")!;
-    const end = el.querySelector<HTMLElement>("[data-end]")!;
+    const start = el.querySelector<HTMLElement>("[data-start]");
+    const end = el.querySelector<HTMLElement>("[data-end]");
+    if (!start || !end) return;
+    const steps = Array.from(el.querySelectorAll<HTMLElement>("[data-step]"));
+    const header = document.querySelector("header");
     const media = matchMedia(
       "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
     );
@@ -22,21 +17,49 @@ export function Journey({ children }: { children: ReactNode }) {
     const clamp = (n: number) => Math.min(1, Math.max(0, n));
     function paint() {
       frame = 0;
-      if (!media.matches) return;
+      if (!media.matches || !start || !end) return;
+      const headerHeight = header?.offsetHeight ?? 0;
+      const target =
+        steps[0]?.getBoundingClientRect() ?? end.getBoundingClientRect();
+      if (steps.length) {
+        const middle = (innerHeight + headerHeight) / 2;
+        const centers = steps.map((step, i) => {
+          const rect = i === 0 ? target : step.getBoundingClientRect();
+          return Math.abs(rect.top + rect.height / 2 - middle);
+        });
+        const current = centers.indexOf(Math.min(...centers));
+        el.setAttribute("data-scene", String(current));
+        steps.forEach((step, index) =>
+          step.parentElement?.toggleAttribute(
+            "data-current",
+            index === current,
+          ),
+        );
+      }
       const a = start.getBoundingClientRect(),
         b = end.getBoundingClientRect();
-      const distance = b.top + b.height / 2 - a.top - a.height / 2;
+      // The phone stays pinned, so measure its scroll destination from the accompanying text.
+      const distance = target.top + target.height / 2 - a.top - a.height / 2;
       const isFan = start.hasAttribute("data-fan");
-      const progress = clamp(
-        (isFan
-          ? -el.getBoundingClientRect().top + 76
-          : innerHeight * 0.55 - a.top - a.height / 2) / distance,
-      );
+      const scrolled = headerHeight - el.getBoundingClientRect().top;
+      // Complete the handoff as the first caption reaches viewport centre,
+      // including on tall tablet screens where the hero is shorter.
+      const arrival =
+        scrolled +
+        target.top +
+        target.height / 2 -
+        (innerHeight + headerHeight) / 2;
+      const progress = isFan
+        ? clamp(scrolled / Math.max(arrival, 1))
+        : clamp((innerHeight * 0.55 - a.top - a.height / 2) / distance);
       const fold = isFan ? clamp(progress * 2.8) : progress,
         open = isFan ? clamp((progress - 0.47) / 0.53) : progress;
       start.style.setProperty("--fold", String(fold));
       start.style.setProperty("--open", String(open));
-      start.style.setProperty("--travel", distance * progress + "px");
+      const travel =
+        distance * progress +
+        (b.top + b.height / 2 - target.top - target.height / 2) * open;
+      start.style.setProperty("--travel", travel + "px");
       start.style.setProperty(
         "--across",
         (b.left + b.width / 2 - a.left - a.width / 2) * open + "px",
@@ -47,16 +70,18 @@ export function Journey({ children }: { children: ReactNode }) {
     }
     function reset() {
       el.toggleAttribute("data-moving", media.matches);
-      if (!media.matches) start.removeAttribute("style");
+      if (!media.matches) start?.removeAttribute("style");
       schedule();
     }
     const observer = new ResizeObserver(schedule);
     observer.observe(el);
+    window.addEventListener("resize", schedule);
     media.addEventListener("change", reset);
     window.addEventListener("scroll", schedule, { passive: true });
     reset();
     return () => {
       observer.disconnect();
+      window.removeEventListener("resize", schedule);
       media.removeEventListener("change", reset);
       window.removeEventListener("scroll", schedule);
       cancelAnimationFrame(frame);
@@ -64,103 +89,3 @@ export function Journey({ children }: { children: ReactNode }) {
   }, []);
   return <div ref={root}>{children}</div>;
 }
-function Arrows({
-  label,
-  onMove,
-}: {
-  label: string;
-  onMove: (step: number) => void;
-}) {
-  return (
-    <div className="arrows">
-      {[-1, 1].map((step) => (
-        <button
-          type="button"
-          key={step}
-          onClick={() => onMove(step)}
-          aria-label={`${step < 0 ? "Previous" : "Next"} ${label}`}
-        >
-          {step < 0 ? <ArrowLeft /> : <ArrowRight />}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-const slides = [
-  "/editorial/coral.webp",
-  "/studio/service-websites.jpg",
-  "/studio/service-marketing.jpg",
-];
-export function Spotlight() {
-  const [index, setIndex] = useState(0);
-  const service = services[index];
-  return (
-    <div className="spotlight">
-      <Image
-        key={index}
-        src={slides[index]}
-        fill
-        sizes="(max-width: 1440px) 88vw, 1248px"
-        alt=""
-      />
-      <div aria-live="polite">
-        <Button variant="on-dark" size="sm" href={service.href}>
-          {service.ctaLabel}
-        </Button>
-      </div>
-      <Arrows
-        label="service"
-        onMove={(step) =>
-          setIndex((index + step + slides.length) % slides.length)
-        }
-      />
-    </div>
-  );
-}
-export function ProcessRail() {
-  const [index, setIndex] = useState(0);
-  const step = processSteps[index];
-  return (
-    <section id="process" className="rail">
-      <div>
-        <p className="eyebrow">Our process</p>
-        <h2 className="type-section">From brief to launch.</h2>
-        <div aria-live="polite">
-          <h3 className="type-card">
-            {step.number} · {step.title}
-          </h3>
-          <p>{step.description}</p>
-        </div>
-        <Arrows
-          label="step"
-          onMove={(delta) =>
-            setIndex(
-              (index + delta + processSteps.length) % processSteps.length,
-            )
-          }
-        />
-      </div>
-      <div className="steps">
-        {processSteps.map((item, i) => (
-          <button
-            type="button"
-            key={item.number}
-            aria-pressed={index === i}
-            onClick={() => setIndex(i)}
-          >
-            <Image
-              alt=""
-              width={307}
-              height={307}
-              unoptimized
-              src={`/editorial/${[15, 5, 3, 11][i]}.webp`}
-            />
-            {item.title}
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
