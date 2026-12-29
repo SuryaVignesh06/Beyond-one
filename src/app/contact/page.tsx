@@ -154,7 +154,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 </div>
               }
             >
-              {process.env.NEXT_PUBLIC_BASE_PATH ? (
+              {process.env.NEXT_PUBLIC_BASE_PATH !== undefined ? (
                 <PagesContact email={site.email} />
               ) : (
                 <ContactFormContainer searchParams={searchParams} />
