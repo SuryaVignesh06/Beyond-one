@@ -24,8 +24,8 @@ const result = spawnSync(
     stdio: "inherit",
     env: {
       ...process.env,
-      NEXT_PUBLIC_BASE_PATH: "/Beyond-one",
-      SITE_URL: "https://suryavignesh06.github.io/Beyond-one",
+      NEXT_PUBLIC_BASE_PATH: "",
+      SITE_URL: "https://beyondonestudio.com",
     },
   },
 );
