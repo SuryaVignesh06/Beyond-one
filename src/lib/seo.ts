@@ -15,7 +15,7 @@ export function createPageMetadata({
   noIndex = false,
 }: PageMetadataOptions): Metadata {
   const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
-  const canonicalUrl = site.url ? `${site.url}${path === "/" ? "" : path}` : undefined;
+  const canonicalUrl = site.url ? `${site.url}${process.env.NEXT_PUBLIC_BASE_PATH !== undefined ? `${path.replace(/\/$/, "")}/` : path}` : undefined;
 
   return {
     title: fullTitle,
